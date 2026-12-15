@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shreejal Gautam &mdash; Full Stack ePortfolio</title>
+  <title>Shreejal Gautam | Full Stack ePortfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
     <nav>
       <ul>
         <li><a href="#hero">Home</a></li>
-        <li><a href="#fullstack">Full Stack</a></li>
-        <li><a href="#showcase-html" data-open-tab="html">HTML</a></li>
-        <li><a href="#showcase-css" data-open-tab="css">CSS</a></li>
-        <li><a href="#showcase-js" data-open-tab="js">JavaScript</a></li>
-        <li><a href="#showcase-bootstrap" data-open-tab="bootstrap">Bootstrap</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html-demo.html">HTML</a></li>
+        <li><a href="css-demo.html">CSS</a></li>
+        <li><a href="js-demo.html">JavaScript</a></li>
+        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -26,7 +26,7 @@
 
   <main>
     <!-- ============================================================
-         INTRO / WELCOME — photo LEFT, text RIGHT
+         INTRO / WELCOME with photo LEFT, text RIGHT
     ============================================================ -->
     <section id="hero" class="hero-section">
       <div class="hero-grid">
@@ -47,13 +47,10 @@
             web applications come together from the ground up, from clean semantic
             HTML and responsive CSS to interactive JavaScript and backend databases.
           </p>
-          <p class="hero-meta">
-            Everything in this ePortfolio is built around a simple
-            <strong>coffee shop</strong> concept, so each technology builds naturally on the last.
-          </p>
+
           <div class="hero-actions">
             <a href="#demo-guide" class="btn-hero-solid">
-              Try the Demos &rarr;
+              Explore the Stack &rarr;
             </a>
             <a href="#contact" class="btn-hero-outline">
               Contact Me
@@ -63,1045 +60,162 @@
       </div>
     </section>
 
-    <section id="demo-guide" class="demo-guide" aria-labelledby="demo-guide-title">
-      <h2 id="demo-guide-title">Try the five demos</h2>
-      <ul>
-        <li><a href="fullstack.html">Full Stack</a><span>Trace a coffee order in the diagram, then compare it with the <a href="js-demo.html#addBtn">browser-only calculator</a>: refreshing clears the order because no server or database stores it.</span></li>
-        <li><a href="html-demo.html#contact">HTML</a><span>Enter a name, try an invalid email, then a valid one: the browser checks the form without sending it to a server.</span></li>
-        <li><a href="css-demo.html#box-model">CSS</a><span>Adjust the padding, border and margin of a 180px box. Then resize the window to see the <a href="css-demo.html#menu">menu cards</a> stack at 600px.</span></li>
-        <li><a href="bootstrap-demo.html">Bootstrap</a><span>Try the navbar toggle at 991 px and compare it at 992 px, then open View Opening Hours and close it with Escape.</span></li>
-        <li><a href="js-demo.html#addBtn">JavaScript</a><span>Add two Espressos, then enter <code>1.5</code> and click Add to Order: an error appears and the total stays at £5.00.</span></li>
-      </ul>
-    </section>
-
-    <!-- ============================================================
-         WHAT IS FULL STACK DEVELOPMENT? (Single Card)
-    ============================================================ -->
-    <section id="fullstack" class="fullstack-card">
-      <div class="fs-card-header">
-        <div>
-          <span class="showcase-label">The Basics</span>
-          <h2>What is Full Stack Development?</h2>
-        </div>
-        <span class="fs-scroll-hint">Scroll to read more</span>
-      </div>
-
-      <div class="fs-scroll-body" tabindex="0" aria-label="Full Stack Development details">
-        <p>
-        Full stack development is the practice of working across
-        <strong>every layer</strong> of a web application: the
-        <strong>frontend</strong> that the user sees and interacts with, the
-        <strong>backend</strong> that runs the business logic, and the
-        <strong>database</strong> that stores the data. A full stack developer
-        does not have to be an expert in every technology, but understands how
-        the layers connect and can build a feature from the user interface all
-        the way through to the database and back.
+    <section id="demo-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Explore My Work</h2>
+      <p>
+        What happens when you order two espressos and refresh the page? In my coffee shop demo,
+        the total jumps to £5.00, but the order disappears when you refresh. I built these demos
+        to explore what a browser can do on its own and how a server and database could save an order.
       </p>
-
-      <div class="fs-divider"></div>
-
-      <h3 class="fs-subhead">The Four Layers</h3>
-      <div class="fs-layers-grid">
-        <div class="fs-layer-item">
-          <h4>1. Frontend (client side)</h4>
-          <p>
-            Everything that runs in the browser. <strong>HTML</strong> provides the
-            structure and content, <strong>CSS</strong> provides the presentation and
-            layout, and <strong>JavaScript</strong> provides behaviour and
-            interactivity. Frameworks such as <strong>Bootstrap</strong>, React or
-            Vue speed up development and help keep interfaces consistent and
-            responsive.
-          </p>
-        </div>
-
-        <div class="fs-layer-item">
-          <h4>2. Backend (server side)</h4>
-          <p>
-            The program that receives HTTP requests, applies business rules,
-            authenticates users and decides what to send back. Common technologies
-            include Node.js (JavaScript), Python (Django/Flask), PHP, Java and C#.
-          </p>
-        </div>
-
-        <div class="fs-layer-item">
-          <h4>3. Database</h4>
-          <p>
-            Where data is stored permanently, such as products, users and orders.
-            Relational databases (<strong>MySQL</strong>, PostgreSQL) store data in
-            tables linked by keys; NoSQL databases (<strong>MongoDB</strong>) store
-            flexible documents.
-          </p>
-        </div>
-
-        <div class="fs-layer-item">
-          <h4>4. Infrastructure and DevOps</h4>
-          <p>
-            How the application is version-controlled, tested, deployed and hosted:
-            Git and GitHub for source control, and services such as AWS, Azure or
-            Netlify for hosting.
-          </p>
-        </div>
-      </div>
-
-      <div class="fs-divider"></div>
-
-      <h3 class="fs-subhead">How the Layers Work Together</h3>
-      <div class="stack-diagram">
-        <div class="stack-box stack-browser">BROWSER (Frontend) : HTML, CSS, JavaScript, Bootstrap</div>
-        <div class="stack-arrow">&darr; HTTP request</div>
-        <div class="stack-box stack-server">SERVER (Backend) : Node.js, routing, business logic, authentication</div>
-        <div class="stack-arrow">&darr; database query</div>
-        <div class="stack-box stack-db">DATABASE : MySQL or MongoDB</div>
-        <div class="stack-arrow">&uarr; data returned</div>
-        <div class="stack-box stack-server">SERVER : formats data as JSON and sends an HTTP response</div>
-        <div class="stack-arrow">&uarr; response</div>
-        <div class="stack-box stack-browser">BROWSER : JavaScript updates the page without a full reload</div>
-      </div>
-
-      <h4 class="fs-example-title">Worked example: ordering a coffee</h4>
-      <ol class="fs-example-list">
-        <li>The user clicks <em>Add to Order</em> on the Coffee Shop menu.</li>
-        <li><strong>JavaScript</strong> validates the input and either updates the page
-            directly or sends an HTTP request to the server.</li>
-        <li>The <strong>server</strong> checks stock and prices, then queries the
-            <strong>database</strong> to create a new order record.</li>
-        <li>The server returns a <strong>JSON</strong> response confirming the order.</li>
-        <li>JavaScript reads that response and updates the <strong>DOM</strong> to show
-            the new total, without reloading the page.</li>
-      </ol>
-
-      <div class="fs-divider"></div>
-
-      <div class="info-box" role="region" aria-labelledby="order-flow-title">
-        <h3 id="order-flow-title">One order, two flows</h3>
-        <p><strong>What happens now:</strong> Add two Espressos in the <a href="js-demo.html#addBtn">calculator</a>. JavaScript shows a £5.00 total. Refresh and the order disappears because it is stored only in browser memory.</p>
-        <p class="fs-explain-second"><strong>What a server would do (proposed):</strong> The browser would send the product ID and quantity. The server would validate the quantity, look up the price, save the order to a database, and return an order number. The saved order would still be available after a refresh.</p>
-      </div>
-
-      <div class="info-box fs-explain-box">
-        <strong>What This Demonstrates</strong>
-        <p>
-          This section shows my understanding that full stack development is about
-          the whole request lifecycle, not just writing HTML. The
-          diagram makes the separation of concerns clear: each layer has one job,
-          and they communicate through well-defined boundaries (HTTP requests and
-          database queries). Understanding this is what allows a developer to
-          debug a problem at any point in the chain, for example,
-          distinguishing a frontend validation bug from a backend authorisation
-          bug.
-        </p>
-        <p class="fs-explain-second">
-          The interactive showcase below focuses on the frontend layer, where I have
-          built working examples in HTML, CSS, JavaScript and Bootstrap. The
-          written explanations here show that I understand where those technologies
-          sit within the wider stack.
-        </p>
-      </div>
-      </div>
-
-      <div class="panel-footer-row">
-        <div class="chips">
-          <span class="chip">frontend</span>
-          <span class="chip">backend</span>
-          <span class="chip">database</span>
-          <span class="chip">request lifecycle</span>
-        </div>
-        <a class="full-page-link" href="fullstack.html">Open full Full Stack page &rarr;</a>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         INTERACTIVE SHOWCASE — Web Dev Evolution (Coffee Shop)
-    ============================================================ -->
-    <section id="showcase" class="showcase-section">
-      <div class="showcase-header">
-        <span class="showcase-label">Interactive Showcase</span>
-        <h2>Web Dev Showcase</h2>
-        <p class="showcase-subtitle">
-          Same coffee shop concept. Four technologies. Switch tabs to see how the site transforms with each layer.
-        </p>
-      </div>
-
-      <div class="tab-shell">
-        <div class="tab-bar" role="tablist" aria-label="Web development technologies">
-          <button type="button" class="t-btn on" role="tab" aria-selected="true" aria-controls="tab-html" id="btn-tab-html" data-tab="html">
-            <span class="t-badge t-badge-html" aria-hidden="true"></span> HTML
-          </button>
-          <button type="button" class="t-btn" role="tab" aria-selected="false" aria-controls="tab-css" id="btn-tab-css" data-tab="css">
-            <span class="t-badge t-badge-css" aria-hidden="true"></span> CSS
-          </button>
-          <button type="button" class="t-btn" role="tab" aria-selected="false" aria-controls="tab-js" id="btn-tab-js" data-tab="js">
-            <span class="t-badge t-badge-js" aria-hidden="true"></span> JavaScript
-          </button>
-          <button type="button" class="t-btn" role="tab" aria-selected="false" aria-controls="tab-bootstrap" id="btn-tab-bootstrap" data-tab="bootstrap">
-            <span class="t-badge t-badge-bs" aria-hidden="true"></span> Bootstrap
-          </button>
-        </div>
-
-        <div class="tab-body">
-
-          <!-- ==================== HTML TAB ==================== -->
-          <div class="t-panel on" id="tab-html" role="tabpanel" aria-labelledby="btn-tab-html">
-            <div class="tab-panel-top">
-              <h3 class="tab-panel-title">2. HTML Demo : Coffee Shop</h3>
-              <span class="fs-scroll-hint">Scroll to read more</span>
-            </div>
-
-            <div class="tab-scroll-body" tabindex="0" aria-label="HTML showcase full page content">
-              <div class="info-box">
-                <strong>HTML : HyperText Markup Language</strong>
-                <p>
-                  HTML is the skeleton of every webpage. Semantic tags (<code>&lt;header&gt;</code>,
-                  <code>&lt;section&gt;</code>, <code>&lt;dl&gt;</code>, <code>&lt;table&gt;</code>,
-                  <code>&lt;figure&gt;</code>, <code>&lt;form&gt;</code>) give structure and meaning
-                  before any styling is applied.
-                </p>
-              </div>
-
-              <div class="raw-demo">
-                <h3>Coffee Shop</h3>
-                <ul>
-                  <li><a href="#raw-about">About</a></li>
-                  <li><a href="#raw-menu">Menu</a></li>
-                  <li><a href="#raw-contact">Contact</a></li>
-                </ul>
-
-                <article>
-                  <h4 id="raw-about">About Us</h4>
-                  <p>
-                    Our independent coffee shop has been serving
-                    <strong>freshly roasted</strong> beans since <time datetime="2020">2020</time>.
-                    We source our coffee ethically and roast it on site every morning.
-                  </p>
-                  <ul>
-                    <li>Ethically sourced single-origin coffee</li>
-                    <li>Fresh pastries baked daily</li>
-                    <li>Free Wi-Fi and study space</li>
-                  </ul>
-                  <blockquote>
-                    <p>&ldquo;Best espresso near campus and a quiet corner to get coursework done.&rdquo;</p>
-                    <p>&mdash; <cite>Local Student Review</cite></p>
-                  </blockquote>
-                </article>
-
-                <aside>
-                  <h4>Opening Hours</h4>
-                  <dl>
-                    <dt>Monday to Friday</dt>
-                    <dd><time datetime="07:00">7:00am</time> to <time datetime="18:00">6:00pm</time></dd>
-                    <dt>Saturday and Sunday</dt>
-                    <dd><time datetime="09:00">9:00am</time> to <time datetime="16:00">4:00pm</time></dd>
-                  </dl>
-                </aside>
-
-                <h4 id="raw-menu">Menu</h4>
-                <table>
-                  <caption>Drinks and prices</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Item</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Price</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Espresso</td>
-                      <td>Single shot, rich and strong</td>
-                      <td>&pound;2.50</td>
-                    </tr>
-                    <tr>
-                      <td>Latte</td>
-                      <td>Espresso with steamed milk</td>
-                      <td>&pound;3.20</td>
-                    </tr>
-                    <tr>
-                      <td>Croissant</td>
-                      <td>Butter croissant, baked fresh</td>
-                      <td>&pound;2.00</td>
-                    </tr>
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <td colspan="3">Students receive 10% off with a valid ID card.</td>
-                    </tr>
-                  </tfoot>
-                </table>
-
-                <h4>Our Shop</h4>
-                <figure class="raw-figure">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%23e8e2d8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='22' fill='%233e2723'%3ECoffee Shop Floor%3C/text%3E%3C/svg%3E"
-                       alt="The interior of the coffee shop" width="400" height="180">
-                  <figcaption>The coffee shop floor.</figcaption>
-                </figure>
-
-                <h4 id="raw-contact">Contact Us</h4>
-                <address>
-                  Coffee Shop, 14 High Street, Sunderland &bull;
-                  <a href="mailto:hello@coffeeshop.example">hello@coffeeshop.example</a>
-                </address>
-                <form id="rawDemoForm">
-                  <p>
-                    <label for="raw-name">Name:</label><br>
-                    <input type="text" id="raw-name" name="name" placeholder="Your full name" required>
-                  </p>
-                  <p>
-                    <label for="raw-email">Email:</label><br>
-                    <input type="email" id="raw-email" name="email" placeholder="you@example.com" required>
-                  </p>
-                  <p>
-                    <label for="raw-drink">Favourite drink:</label><br>
-                    <select id="raw-drink" name="drink">
-                      <option value="espresso">Espresso</option>
-                      <option value="latte">Latte</option>
-                      <option value="croissant">Croissant</option>
-                    </select>
-                  </p>
-                  <p>
-                    <label for="raw-msg">Message:</label><br>
-                    <textarea id="raw-msg" name="message" rows="3" cols="36" placeholder="How can we help?"></textarea>
-                  </p>
-                  <p>
-                    <input type="checkbox" id="raw-news" name="newsletter">
-                    <label for="raw-news">Sign me up for the newsletter</label>
-                  </p>
-                  <p>
-                    <button type="submit">Send Message</button>
-                    <button type="reset">Clear</button>
-                  </p>
-                  <p id="rawFormMsg" class="raw-notice" aria-live="polite"></p>
-                </form>
-              </div>
-
-              <div class="code-chunks">
-                <h3 class="code-chunks-heading">Key HTML Code Chunks</h3>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">HTML, Semantic Landmarks &amp; Definition List</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>&lt;article&gt;
-  &lt;h2&gt;About Us&lt;/h2&gt;
-  &lt;p&gt;Serving &lt;strong&gt;freshly roasted&lt;/strong&gt; beans since &lt;time datetime="2020"&gt;2020&lt;/time&gt;.&lt;/p&gt;
-  &lt;blockquote&gt;
-    &lt;p&gt;&ldquo;Best espresso near campus.&rdquo;&lt;/p&gt;
-    &lt;footer&gt;&mdash; &lt;cite&gt;Local Student Review&lt;/cite&gt;&lt;/footer&gt;
-  &lt;/blockquote&gt;
-&lt;/article&gt;
-&lt;aside&gt;
-  &lt;h3&gt;Opening Hours&lt;/h3&gt;
-  &lt;dl&gt;
-    &lt;dt&gt;Monday to Friday&lt;/dt&gt;
-    &lt;dd&gt;&lt;time datetime="07:00"&gt;7:00am&lt;/time&gt; to &lt;time datetime="18:00"&gt;6:00pm&lt;/time&gt;&lt;/dd&gt;
-  &lt;/dl&gt;
-&lt;/aside&gt;</code></pre>
-                </div>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">HTML, Accessible Table &amp; Form</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>&lt;table&gt;
-  &lt;caption&gt;Drinks and prices&lt;/caption&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;&lt;th scope="col"&gt;Item&lt;/th&gt;&lt;th scope="col"&gt;Price&lt;/th&gt;&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;&lt;td&gt;Espresso&lt;/td&gt;&lt;td&gt;&amp;pound;2.50&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;label for="email"&gt;Email:&lt;/label&gt;
-&lt;input type="email" id="email" name="email" placeholder="you@example.com" required&gt;</code></pre>
-                </div>
-              </div>
-
-              <div class="tab-explain">
-                <h3>What This Demonstrates</h3>
-
-                <h4>Semantic structure</h4>
-                <p>
-                  The page uses <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
-                  <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
-                  <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>,
-                  <code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>,
-                  <code>&lt;time&gt;</code>, <code>&lt;address&gt;</code>,
-                  <code>&lt;figure&gt;</code> and <code>&lt;footer&gt;</code> instead of
-                  generic <code>&lt;div&gt;</code> elements. Semantic elements describe
-                  the <em>meaning</em> of the content, which helps screen readers announce
-                  landmarks to users and helps search engines understand the page.
-                </p>
-
-                <h4>Headings</h4>
-                <p>
-                  There is a logical document outline where headings descend in order
-                  (<code>&lt;h1&gt;</code> for the shop name, <code>&lt;h2&gt;</code> for each
-                  section, <code>&lt;h3&gt;</code> for subsections) rather than using headings
-                  purely for visual appearance.
-                </p>
-
-                <h4>Navigation with anchor links</h4>
-                <p>
-                  The nav links use fragment identifiers such as <code>href="#menu"</code>
-                  that jump directly to the matching element <code>id</code>. Marking navigation
-                  as a list is the conventional and accessible pattern.
-                </p>
-
-                <h4>Table structure</h4>
-                <p>
-                  The menu uses <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>,
-                  <code>&lt;tbody&gt;</code> and <code>&lt;tfoot&gt;</code> so the table is
-                  divided into meaningful regions. Header cells use <code>scope="col"</code>
-                  so assistive technology associates each price with the correct column.
-                </p>
-
-                <h4>Form accessibility</h4>
-                <p>
-                  Every input has a <code>&lt;label&gt;</code> whose <code>for</code>
-                  attribute matches the input's <code>id</code>. The email field uses
-                  <code>type="email"</code> for built-in browser validation, and
-                  <code>required</code> prevents empty submission.
-                </p>
-
-                <h4>Meta tags &amp; unstyled structure</h4>
-                <p>
-                  <code>lang="en"</code> tells browsers and screen readers the language, and the
-                  viewport meta tag scales the page to device width. Showing HTML without styling
-                  proves the document has a complete, meaningful structure on its own before CSS
-                  is applied.
-                </p>
-              </div>
-            </div>
-
-            <div class="panel-footer-row">              <div class="chips">
-                <span class="chip">structure only</span>
-                <span class="chip">semantic tags</span>
-                <span class="chip">accessible forms &amp; tables</span>
-                <span class="chip chip-warn">no styling yet</span>
-              </div>
-              <a class="full-page-link" href="html-demo.html">Open full HTML page &rarr;</a>
+      <p>
+        Start with <strong>Run request</strong> to see how the browser fetches a menu, then open
+        <strong>Full Stack</strong> to follow an order through the same layers. Explore all four
+        cards to see how I used HTML to check email addresses, CSS to fit the menu on smaller
+        screens, JavaScript to calculate totals and Bootstrap to display opening hours in a pop-up.
+      </p>
+      <div class="guide-grid">
+        <article class="guide-feature" aria-labelledby="stack-heading">
+          <div class="stack-copy">
+            <h3 id="stack-heading"><a href="fullstack.html">Full Stack</a></h3>
+            <a class="stack-open" href="fullstack.html">Explore the overview &nbsp; ↗</a>
+          </div>
+          <div class="trace" data-step="0">
+            <svg viewBox="0 0 300 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M64 38H236" stroke="#c69a77" stroke-dasharray="3 6"/>
+              <g class="node browser">
+                <rect x="5" y="9" width="58" height="58" rx="15"/>
+                <path d="M17 24H51V51H17ZM17 31H51M22 27.5h1m4 0h1M30 37l-5 4 5 4m8-8 5 4-5 4"/>
+              </g>
+              <g class="node server">
+                <rect x="121" y="9" width="58" height="58" rx="15"/>
+                <rect x="134" y="24" width="32" height="11" rx="3"/>
+                <rect x="134" y="41" width="32" height="11" rx="3"/>
+                <path d="M140 29.5h1m-1 17h1m12-17h7m-7 17h7"/>
+              </g>
+              <g class="node database">
+                <rect x="237" y="9" width="58" height="58" rx="15"/>
+                <ellipse cx="266" cy="27" rx="14" ry="5"/>
+                <path d="M252 27v22a14 5 0 0 0 28 0V27M252 38a14 5 0 0 0 28 0"/>
+              </g>
+              <g fill="currentColor" stroke="none" text-anchor="middle" font-size="13">
+                <text x="34" y="90">Browser</text><text x="150" y="90">Server</text><text x="266" y="90">Database</text>
+              </g>
+              <circle class="packet" cx="63" cy="38" r="5" fill="#ffda91" stroke="#472b23"/>
+            </svg>
+            <p aria-live="polite">Follow a menu request from your browser to the database and back.</p>
+            <div class="trace-controls" hidden>
+              <button type="button" class="trace-run">▶ &nbsp; Run request</button>
+              <button type="button" class="trace-next" aria-label="Next step" title="Next step">→</button>
             </div>
           </div>
-
-          <!-- ==================== CSS TAB ==================== -->
-          <div class="t-panel" id="tab-css" role="tabpanel" aria-labelledby="btn-tab-css">
-            <div class="tab-panel-top">
-              <h3 class="tab-panel-title">3. CSS Demo : Coffee Shop</h3>
-              <span class="fs-scroll-hint">Scroll to read more</span>
-            </div>
-
-            <div class="tab-scroll-body" tabindex="0" aria-label="CSS showcase full page content">
-              <div class="info-box">
-                <strong>CSS : Cascading Style Sheets</strong>
-                <p>
-                  This tab uses the <strong>same coffee shop content</strong> as the HTML tab,
-                  styled with <code>style.css</code> to demonstrate <strong>selectors</strong>,
-                  the <strong>box model</strong>, <strong>flexbox</strong>,
-                  <strong>colours and typography</strong>, and a
-                  <strong>responsive media query</strong> (try resizing narrower than 600px).
-                </p>
-              </div>
-
-              <div class="ba-tags">
-                <span class="ba-tag ba-before">before &mdash; plain HTML</span>
-                <span class="ba-tag ba-after">after &mdash; styled with CSS</span>
-              </div>
-
-              <div class="css-demo">
-                <div class="css-demo-banner">
-                  <h3>Coffee Shop</h3>
-                  <span>Styled with style.css</span>
-                </div>
-
-                <h4 class="css-subhead">1. The Box Model</h4>
-                <p>
-                  With <code>box-sizing: border-box</code>, the box stays 180px wide.
-                  Increase the <strong>padding</strong> or <strong>border</strong> to see how much room remains for the
-                  <strong>content</strong>. The <strong>margin</strong> adds space outside the border.
-                </p>
-
-                <div class="box-lab">
-                  <div class="box-preview">
-                    <div class="box-margin">
-                      <div class="box-model-demo">
-                        <span class="box-content">Content</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <form class="box-controls" aria-label="Box model controls">
-                    <div class="box-toolbar">
-                      <strong>Adjust spacing</strong>
-                      <button type="reset" class="btn-coffee-outline">Reset</button>
-                    </div>
-                    <div class="box-control">
-                      <label for="box-padding">Padding</label>
-                      <input id="box-padding" type="range" name="padding" min="0" max="48" value="16">
-                      <span data-box-value="padding" aria-hidden="true">16px</span>
-                    </div>
-                    <div class="box-control">
-                      <label for="box-border">Border</label>
-                      <input id="box-border" type="range" name="borderWidth" min="0" max="16" value="2">
-                      <span data-box-value="borderWidth" aria-hidden="true">2px</span>
-                    </div>
-                    <div class="box-control">
-                      <label for="box-margin">Margin</label>
-                      <input id="box-margin" type="range" name="margin" min="0" max="40" value="8">
-                      <span data-box-value="margin" aria-hidden="true">8px</span>
-                    </div>
-                  </form>
-
-                  <div class="box-widths" role="status" aria-atomic="true">
-                    <span>Content <strong id="content-width">144px</strong></span>
-                    <span>Border box <strong id="border-box-width">180px</strong></span>
-                    <span>With margin <strong id="margin-box-width">196px</strong></span>
-                  </div>
-                </div>
-
-                <h4 class="css-subhead">2. Flexbox Layout (Hover Cards to Lift)</h4>
-                <p>
-                  The three cards sit inside <code>.menu-container</code> with
-                  <code>display: flex</code>, <code>flex-wrap: wrap</code>,
-                  <code>justify-content: center</code>, and <code>gap</code>. Each card also uses
-                  <code>:hover</code> with <code>transform: translateY(-4px)</code>.
-                </p>
-                <div id="menu" class="menu-container">
-                  <div class="card">
-                    <h3>Espresso</h3>
-                    <p>Single shot, rich and strong.</p>
-                    <span class="price">&pound;2.50</span>
-                  </div>
-                  <div class="card">
-                    <h3>Latte</h3>
-                    <p>Espresso with steamed milk.</p>
-                    <span class="price">&pound;3.20</span>
-                  </div>
-                  <div class="card">
-                    <h3>Croissant</h3>
-                    <p>Butter croissant, baked fresh.</p>
-                    <span class="price">&pound;2.00</span>
-                  </div>
-                </div>
-
-                <div class="css-section-box">
-                  <h4 class="css-subhead" style="margin-top:0;">3. Selector Types Used</h4>
-                  <ul>
-                    <li><strong>Element selector</strong> : <code>body { ... }</code>, <code>header { ... }</code>: applies to every element of that tag.</li>
-                    <li><strong>Class selector</strong> : <code>.card { ... }</code>, <code>.menu-container { ... }</code>: reusable across multiple elements.</li>
-                    <li><strong>ID selector</strong> : <code>#menu { ... }</code>: targets one unique element.</li>
-                    <li><strong>Descendant selector</strong> : <code>nav ul li a { ... }</code>: styles links inside navigation only.</li>
-                    <li><strong>Pseudo-class</strong> : <code>.card:hover</code> and <code>a:hover</code>: styles applied on interaction state.</li>
-                    <li><strong>Custom properties</strong> : <code>:root { --coffee-dark: #3e2723; }</code>: define brand colours once and reuse via <code>var()</code>.</li>
-                  </ul>
-                </div>
-
-                <div class="css-section-box">
-                  <h4 class="css-subhead" style="margin-top:0;">4. Responsive Design</h4>
-                  <p><code>@media (max-width: 600px) { ... }</code></p>
-                  <p style="margin-bottom:0;">
-                    At 600px wide or less, the header switches from a row to a column, navigation
-                    links centre themselves, and each menu card becomes full width so one page
-                    works cleanly on every screen size.
-                  </p>
-                </div>
-
-                <h4 class="css-subhead">5. Styled Table &amp; Contact Form</h4>
-                <table class="cd-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Item</th>
-                      <th scope="col">Category</th>
-                      <th scope="col">Price</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Espresso</td>
-                      <td>Hot Coffee</td>
-                      <td>&pound;2.50</td>
-                    </tr>
-                    <tr>
-                      <td>Latte</td>
-                      <td>Milk Coffee</td>
-                      <td>&pound;3.20</td>
-                    </tr>
-                    <tr>
-                      <td>Croissant</td>
-                      <td>Bakery</td>
-                      <td>&pound;2.00</td>
-                    </tr>
-                  </tbody>
-                </table>
-
-                <div class="cd-form-grid">
-                  <div class="cd-field">
-                    <label for="css-name">Name</label>
-                    <input type="text" id="css-name" placeholder="Your name">
-                  </div>
-                  <div class="cd-field">
-                    <label for="css-email">Email</label>
-                    <input type="email" id="css-email" placeholder="you@example.com">
-                  </div>
-                </div>
-                <div class="js-row">
-                  <button type="button" class="btn-coffee">Send Message</button>
-                  <button type="button" class="btn-coffee-outline">Learn More</button>
-                </div>
-              </div>
-
-              <div class="code-chunks">
-                <h3 class="code-chunks-heading">Key CSS Code Chunks</h3>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">CSS &mdash; Custom Properties &amp; Box Model</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>:root {
-  --coffee-dark:   #3e2723;
-  --coffee-medium: #6d4c41;
-  --cream:         #f5f0e8;
-  --accent:        #c8a165;
-}
-
-.box-model-demo {
-  box-sizing: border-box;
-  width: 180px;
-  padding: <span data-box-value="padding">16px</span>;
-  border: <span data-box-value="borderWidth">2px</span> solid var(--coffee-medium);
-  margin: <span data-box-value="margin">8px</span>;
-  background: var(--accent);
-}</code></pre>
-                </div>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">CSS &mdash; Flexbox Cards, Hover State &amp; Media Query</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>.menu-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-}
-
-@media (max-width: 600px) {
-  header { flex-direction: column; text-align: center; }
-  .card { box-sizing: border-box; width: 100%; margin: 8px 0; }
-}</code></pre>
-                </div>
-              </div>
-
-              <div class="tab-explain">
-                <h3>What This Demonstrates</h3>
-                <p>
-                  This section shows the difference between <strong>structure</strong> (HTML) and
-                  <strong>presentation</strong> (CSS), proving a single HTML document can be
-                  completely re-skinned by an external stylesheet. It demonstrates the box model,
-                  flexbox for one dimensional layout, all main selector types, custom properties
-                  for maintainable colour schemes, hover states for user feedback, and a media
-                  query for responsive behaviour.
-                </p>
-                <p>
-                  Separating CSS into an external file also means the same styles apply across
-                  every page in the portfolio, avoiding duplication just like real world projects.
-                </p>
-              </div>
-            </div>
-
-            <div class="panel-footer-row">
-              <div class="chips">
-                <span class="chip">CSS variables</span>
-                <span class="chip">box model</span>
-                <span class="chip">flexbox layout</span>
-                <span class="chip">hover effects</span>
-                <span class="chip">responsive media query</span>
-              </div>
-              <a class="full-page-link" href="css-demo.html">Open full CSS page &rarr;</a>
-            </div>
-          </div>
-
-          <!-- ==================== JAVASCRIPT TAB ==================== -->
-          <div class="t-panel" id="tab-js" role="tabpanel" aria-labelledby="btn-tab-js">
-            <div class="tab-panel-top">
-              <h3 class="tab-panel-title">4. JavaScript Demo : Order Calculator</h3>
-              <span class="fs-scroll-hint">Scroll to read more</span>
-            </div>
-
-            <div class="tab-scroll-body" tabindex="0" aria-label="JavaScript showcase full page content">
-              <div class="info-box">
-                <strong>JavaScript : Interactive Behaviour &amp; DOM Manipulation</strong>
-                <p>
-                  JavaScript listens for user events, validates inputs, manages state, and updates
-                  the DOM in real time without reloading the page. Try the Coffee Shop Order
-                  Calculator and live mini-demos below.
-                </p>
-              </div>
-
-              <div class="js-grid">
-                <!-- Core Order Calculator (from js-demo.html) -->
-                <div class="js-card js-card-wide">
-                  <h3>Place an Order : Coffee Shop Order Calculator</h3>
-                  <div class="order-controls">
-                    <div>
-                      <label for="drink">Choose an item:</label>
-                      <select id="drink" class="js-select">
-                        <option value="2.50">Espresso : &pound;2.50</option>
-                        <option value="3.20">Latte : &pound;3.20</option>
-                        <option value="2.00">Croissant : &pound;2.00</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="qty">Quantity:</label>
-                      <input type="number" id="qty" class="js-input" value="1" min="1" step="1">
-                    </div>
-                  </div>
-                  <div class="js-row">
-                    <button type="button" id="addBtn" class="btn-coffee">Add to Order</button>
-                    <button type="button" id="clearBtn" class="btn-coffee-outline">Clear Order</button>
-                  </div>
-                  <p id="error" class="js-msg js-msg-error" aria-live="polite"></p>
-                  <div class="order-total-bar">
-                    <span>Order Total</span>
-                    <span>&pound;<span id="total">0.00</span></span>
-                  </div>
-                  <ul id="orderList" class="order-list"></ul>
-                  <p id="emptyMsg" class="empty-order">Your order is empty.</p>
-                </div>
-
-                <!-- Dark Roast Preview Toggle -->
-                <div class="js-card" id="jsThemeBox">
-                  <h3>Card Theme Toggle</h3>
-                  <p id="jsThemePara">
-                    Toggle classes with <code>classList.toggle()</code> to switch appearance instantly.
-                  </p>
-                  <div class="js-row">
-                    <button type="button" id="jsThemeBtn" class="btn-coffee">Switch to Dark Roast</button>
-                  </div>
-                </div>
-
-                <!-- Click Counter -->
-                <div class="js-card">
-                  <h3>Coffee Cup Counter</h3>
-                  <p>Tracks numeric state in a variable and updates <code>textContent</code>.</p>
-                  <div class="js-row">
-                    <span id="jsCount" class="js-count-val">0</span>
-                    <button type="button" id="jsIncBtn" class="btn-coffee">+1 Cup</button>
-                    <button type="button" id="jsResetBtn" class="btn-coffee-outline">Reset</button>
-                  </div>
-                </div>
-
-                <!-- Show / Hide -->
-                <div class="js-card">
-                  <h3>Show / Hide Student Offer</h3>
-                  <p>Toggles element visibility cleanly using JavaScript state.</p>
-                  <div class="js-row">
-                    <button type="button" id="jsToggleInfoBtn" class="btn-coffee">Show Student Offer</button>
-                  </div>
-                  <div id="jsHiddenInfo" class="js-hidden-box">
-                    Students get <strong>10% off</strong> all coffee shop drinks with a valid university ID card!
-                  </div>
-                </div>
-
-                <!-- Form Validation -->
-                <div class="js-card">
-                  <h3>Newsletter Email Validation</h3>
-                  <p>Checks user input against a regular expression before submission.</p>
-                  <div class="js-row">
-                    <input type="email" id="jsEmailInput" class="js-input" placeholder="you@example.com" aria-label="Email address to validate">
-                    <button type="button" id="jsValidateBtn" class="btn-coffee">Validate</button>
-                  </div>
-                  <div id="jsEmailMsg" class="js-msg" aria-live="polite"></div>
-                </div>
-              </div>
-
-              <div class="code-chunks">
-                <h3 class="code-chunks-heading">Key JavaScript Code Chunks</h3>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">JavaScript, DOM Selection, Validation &amp; State</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>const drinkSelect = document.getElementById('drink');
-const qtyInput    = document.getElementById('qty');
-const totalSpan   = document.getElementById('total');
-let total = 0;
-
-addBtn.addEventListener('click', function () {
-  const price = parseFloat(drinkSelect.value);
-  const qty = Number(qtyInput.value);
-
-  if (!Number.isSafeInteger(qty) || qty < 1) {
-    errorP.textContent = 'Enter a whole number of 1 or more.';
-    return;
-  }
-
-  total += price * qty;
-  totalSpan.textContent = total.toFixed(2);
-});</code></pre>
-                </div>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">JavaScript, Dynamic DOM Creation &amp; Class Toggle</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>const li = document.createElement('li');
-li.innerHTML = `&lt;span&gt;${drinkName} &amp;times; ${qty}&lt;/span&gt;
-                &lt;strong&gt;&amp;pound;${(price * qty).toFixed(2)}&lt;/strong&gt;`;
-orderList.appendChild(li);
-
-// Theme toggle using classList.toggle()
-themeBtn.addEventListener('click', function () {
-  themeBox.classList.toggle('dark-roast');
-});</code></pre>
-                </div>
-              </div>
-
-              <div class="tab-explain">
-                <h3>What This Demonstrates</h3>
-
-                <h4>DOM selection</h4>
-                <p>
-                  <code>document.getElementById()</code> retrieves elements once at the top of the
-                  script and stores them in <code>const</code> variables for cleaner, more efficient code.
-                </p>
-
-                <h4>Event handling</h4>
-                <p>
-                  <code>addEventListener('click', function () { ... })</code> attaches callback
-                  functions so the page responds immediately to user actions without reloading.
-                </p>
-
-                <h4>Variables and data types</h4>
-                <p>
-                  <code>let total = 0</code> holds mutable state while <code>const</code> stores
-                  element references. Because form inputs return <strong>strings</strong>,
-                  the calculator uses <code>parseFloat()</code> for the price and <code>Number()</code> for the quantity.
-                </p>
-
-                <h4>Validation</h4>
-                <p>
-                  The calculator uses <code>Number.isSafeInteger(qty)</code> to check that the quantity is a whole number and rejects anything below 1. If either check fails, it shows an error and leaves the order unchanged.
-                </p>
-
-                <h4>DOM manipulation</h4>
-                <p>
-                  <code>document.createElement('li')</code> builds new order items,
-                  <code>innerHTML</code> populates them with template literals,
-                  <code>appendChild()</code> inserts them into the list, and
-                  <code>textContent</code> updates the live running total.
-                </p>
-
-                <h4>Functions, state &amp; number formatting</h4>
-                <p>
-                  <code>total</code> persists across clicks and resets cleanly via Clear Order,
-                  while <code>toFixed(2)</code> formats every currency total to two decimal places
-                  (e.g. <code>3.2</code> becomes <code>3.20</code>).
-                </p>
-              </div>
-            </div>
-
-            <div class="panel-footer-row">
-              <div class="chips">
-                <span class="chip">DOM selection</span>
-                <span class="chip">event listeners</span>
-                <span class="chip">input validation</span>
-                <span class="chip">state management</span>
-                <span class="chip">DOM manipulation</span>
-              </div>
-              <a class="full-page-link" href="js-demo.html">Open full JavaScript page &rarr;</a>
-            </div>
-          </div>
-
-          <!-- ==================== BOOTSTRAP TAB ==================== -->
-          <div class="t-panel" id="tab-bootstrap" role="tabpanel" aria-labelledby="btn-tab-bootstrap">
-            <div class="tab-panel-top">
-              <h3 class="tab-panel-title">5. Bootstrap Demo : Coffee Shop Menu</h3>
-              <span class="fs-scroll-hint">Scroll to read more</span>
-            </div>
-
-            <div class="tab-scroll-body" tabindex="0" aria-label="Bootstrap showcase full page content">
-              <div class="info-box">
-                <strong>Bootstrap 5 : The Responsive CSS Framework</strong>
-                <p>
-                  Bootstrap provides a 12-column responsive grid (<code>row</code>,
-                  <code>col-12 col-md-4</code>), ready-made components (navbar, cards, badges,
-                  alerts, modals), and utility classes to build responsive layouts rapidly without
-                  writing custom CSS (see the pure Bootstrap 5 file via the link below).
-                </p>
-              </div>
-
-              <div class="bs-wrap">
-                <div class="bs-nav">
-                  <a href="#showcase-bootstrap" class="bs-brand" data-bs-demo-link="Coffee Shop Menu">Coffee Shop</a>
-                  <div class="bs-nav-links">
-                    <a href="#showcase-bootstrap" data-bs-demo-link="Menu section active">Menu</a>
-                    <a href="#showcase-bootstrap" data-bs-demo-link="Coffee Shop — serving fresh coffee since 2020">About</a>
-                    <a href="#showcase-bootstrap" data-bs-demo-open-modal="true">Hours</a>
-                  </div>
-                </div>
-
-                <div class="bs-inner">
-                  <div class="bs-grid-3">
-                    <div class="bs-card">
-                      <h4>Espresso</h4>
-                      <p>Single shot, rich and strong.</p>
-                      <span class="bs-price-badge">&pound;2.50</span>
-                      <button type="button" class="btn-coffee" data-bs-add="Espresso (£2.50)">Add to Order</button>
-                    </div>
-                    <div class="bs-card">
-                      <h4>Latte</h4>
-                      <p>Espresso with steamed milk.</p>
-                      <span class="bs-price-badge">&pound;3.20</span>
-                      <button type="button" class="btn-coffee" data-bs-add="Latte (£3.20)">Add to Order</button>
-                    </div>
-                    <div class="bs-card">
-                      <h4>Croissant</h4>
-                      <p>Butter croissant, baked fresh.</p>
-                      <span class="bs-price-badge">&pound;2.00</span>
-                      <button type="button" class="btn-coffee" data-bs-add="Croissant (£2.00)">Add to Order</button>
-                    </div>
-                  </div>
-
-                  <div class="bs-alert" role="alert">
-                    <strong>Student offer:</strong> 10% off with a valid student ID card.
-                  </div>
-
-                  <div class="bs-actions-bar">
-                    <button type="button" id="bsOpenModalBtn" class="btn-coffee-outline">View Opening Hours (Modal)</button>
-                    <div class="bs-badges">
-                      <span class="bs-pill">Responsive</span>
-                      <span class="bs-pill bs-pill-soft">12-col Grid</span>
-                      <span class="bs-pill">Navbar</span>
-                      <span class="bs-pill bs-pill-soft">Cards &amp; Modal</span>
-                    </div>
-                  </div>
-
-                  <div id="bsDemoFeedback" class="bs-feedback" aria-live="polite"></div>
-                </div>
-              </div>
-
-              <div class="code-chunks">
-                <h3 class="code-chunks-heading">Key Bootstrap 5 Code Chunks</h3>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">Bootstrap 5, Responsive 12 Column Grid &amp; Card</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>&lt;div id="menu" class="row g-4"&gt;
-  &lt;div class="col-12 col-md-4"&gt;
-    &lt;div class="card h-100 shadow-sm"&gt;
-      &lt;div class="card-body text-center"&gt;
-        &lt;h5 class="card-title"&gt;Espresso&lt;/h5&gt;
-        &lt;p class="card-text text-muted"&gt;Single shot, rich and strong.&lt;/p&gt;
-        &lt;span class="badge bg-success mb-3"&gt;&amp;pound;2.50&lt;/span&gt;
-        &lt;button type="button" class="btn btn-dark"&gt;Add to Order&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-                </div>
-
-                <div class="code-block">
-                  <div class="code-block-header">
-                    <span class="code-lang">Bootstrap 5, Collapsible Navbar, Alert &amp; Modal Trigger</span>
-                    <button type="button" class="copy-code-btn">Copy</button>
-                  </div>
-                  <pre><code>&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;
-  &lt;div class="container"&gt;
-    &lt;a class="navbar-brand" href="index.html"&gt;Coffee Shop&lt;/a&gt;
-    &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav"&gt;
-      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
-    &lt;/button&gt;
-  &lt;/div&gt;
-&lt;/nav&gt;
-
-&lt;div class="alert alert-info mt-5" role="alert"&gt;
-  &lt;strong&gt;Student offer:&lt;/strong&gt; 10% off with a valid student ID card.
-&lt;/div&gt;
-
-&lt;button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#offerModal"&gt;
-  View Opening Hours
-&lt;/button&gt;</code></pre>
-                </div>
-              </div>
-
-              <div class="tab-explain">
-                <h3>What This Demonstrates</h3>
-
-                <h4>The 12 column grid</h4>
-                <p>
-                  Bootstrap divides every row into 12 equal columns using <code>row</code> and
-                  <code>col-12 col-md-4</code>. On mobile (<code>col-12</code>) each card takes
-                  all 12 columns and stacks; from the <code>md</code> breakpoint (768px) upwards,
-                  each card takes 4 columns so three fit per row, with <code>g-4</code> adding
-                  consistent gutters.
-                </p>
-
-                <h4>Responsive navbar</h4>
-                <p>
-                  <code>navbar-expand-lg</code> displays a horizontal menu above the <code>lg</code>
-                  breakpoint and collapses it into a hamburger button below it using
-                  <code>data-bs-toggle="collapse"</code>, <code>data-bs-target="#mainNav"</code>,
-                  and <code>ms-auto</code>.
-                </p>
-
-                <h4>Components used</h4>
-                <ul>
-                  <li><strong>navbar</strong> : responsive site navigation.</li>
-                  <li><strong>card</strong> : bordered content container with <code>h-100</code> for equal row height.</li>
-                  <li><strong>badge</strong> : small coloured price label.</li>
-                  <li><strong>btn</strong> : styled buttons with built-in hover and focus states.</li>
-                  <li><strong>alert</strong> : coloured feedback message.</li>
-                  <li><strong>modal</strong> : pop-up dialog without leaving the page.</li>
-                </ul>
-
-                <h4>Utility classes</h4>
-                <p>
-                  Single-purpose classes like <code>text-center</code>, <code>my-5</code>,
-                  <code>mt-4</code>, <code>bg-light</code>, <code>shadow-sm</code>, and
-                  <code>text-muted</code> keep spacing and layout consistent without custom CSS.
-                </p>
-
-                <h4>Comparison with my own CSS</h4>
-                <p>
-                  In the CSS section a similar card layout was built by hand. Bootstrap achieves a
-                  comparable result faster with less code, at the cost of loading a framework and
-                  having less granular styling control. For a small project custom CSS works well;
-                  for larger team projects with tight deadlines, Bootstrap saves significant time.
-                </p>
-              </div>
-            </div>
-
-            <div class="panel-footer-row">
-              <div class="chips">
-                <span class="chip">12-column grid</span>
-                <span class="chip">ready components</span>
-                <span class="chip">utility classes</span>
-                <span class="chip">responsive navbar &amp; modal</span>
-              </div>
-              <a class="full-page-link" href="bootstrap-demo.html">Open full Bootstrap 5 page &rarr;</a>
-            </div>
-          </div>
-
+        </article>
+        <div class="guide-links">
+          <a href="html-demo.html">
+            <span class="guide-icon icon-html" aria-hidden="true">&lt;/&gt;</span>
+            <span><strong>HTML</strong>Test the contact form</span>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="css-demo.html">
+            <span class="guide-icon icon-css" aria-hidden="true">#</span>
+            <span><strong>CSS</strong>Adjust the box model</span>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="js-demo.html">
+            <span class="guide-icon icon-js" aria-hidden="true">JS</span>
+            <span><strong>JavaScript</strong>Calculate an order total</span>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="bootstrap-demo.html">
+            <span class="guide-icon icon-bootstrap" aria-hidden="true">B</span>
+            <span><strong>Bootstrap</strong>Try the responsive menu</span>
+            <span class="guide-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         ABOUT ME (Bio & Education, Skills, Contact)
-    ============================================================ -->
+    <section id="challenges" aria-labelledby="challenge-title">
+      <div class="quest-header">
+        <h2 id="challenge-title">Try the five demos</h2>
+        <button type="button" class="quest-pick" hidden>⚄ &nbsp; Surprise me</button>
+      </div>
+      <p>Pick a challenge, open its demo in a new tab, then come back and mark it done.</p>
+      <div class="quest-score" hidden>
+        <progress max="5" value="0" aria-label="Challenges completed"></progress>
+        <strong role="status">0 of 5 complete</strong>
+      </div>
+      <details class="quest" open>
+        <summary>
+          <span class="quest-number" aria-hidden="true">01</span>
+          <strong>Full Stack</strong><span class="quest-title">Follow an order</span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="quest-body">
+          <p>Trace a coffee order through the request–response diagram. Then add a drink in the <a href="js-demo.html#addBtn" target="_blank" rel="noopener">browser-only calculator</a> and refresh. The order disappears because no server or database saves it.</p>
+          <div class="quest-actions">
+            <a href="fullstack.html" target="_blank" rel="noopener">Open Full Stack demo ↗</a>
+            <button type="button" aria-pressed="false" hidden>Mark done</button>
+          </div>
+        </div>
+      </details>
+      <details class="quest">
+        <summary>
+          <span class="quest-number" aria-hidden="true">02</span>
+          <strong>HTML</strong><span class="quest-title">Catch a typo</span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="quest-body">
+          <p>Enter a name and try submitting the form with <code>alex@</code>. Change it to <code>alex@example.com</code> and submit again. The browser checks the address without sending your details to a server.</p>
+          <div class="quest-actions">
+            <a href="html-demo.html#contact" target="_blank" rel="noopener">Open HTML demo ↗</a>
+            <button type="button" aria-pressed="false" hidden>Mark done</button>
+          </div>
+        </div>
+      </details>
+      <details class="quest">
+        <summary>
+          <span class="quest-number" aria-hidden="true">03</span>
+          <strong>CSS</strong><span class="quest-title">Shrink the screen</span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="quest-body">
+          <p>Adjust the padding, border and margin of the 180px box. Which setting changes the space outside it? Open the <a href="css-demo.html#menu" target="_blank" rel="noopener">menu cards</a> and narrow the window to 600px to see them stack.</p>
+          <div class="quest-actions">
+            <a href="css-demo.html#box-model" target="_blank" rel="noopener">Open CSS demo ↗</a>
+            <button type="button" aria-pressed="false" hidden>Mark done</button>
+          </div>
+        </div>
+      </details>
+      <details class="quest">
+        <summary>
+          <span class="quest-number" aria-hidden="true">04</span>
+          <strong>Bootstrap</strong><span class="quest-title">Spot the switch</span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="quest-body">
+          <p>Try the navigation toggle at 991px wide. Widen the window to 992px and watch the full menu appear. Open <strong>View Opening Hours</strong>, then press <kbd>Escape</kbd> to close it.</p>
+          <div class="quest-actions">
+            <a href="bootstrap-demo.html" target="_blank" rel="noopener">Open Bootstrap demo ↗</a>
+            <button type="button" aria-pressed="false" hidden>Mark done</button>
+          </div>
+        </div>
+      </details>
+      <details class="quest">
+        <summary>
+          <span class="quest-number" aria-hidden="true">05</span>
+          <strong>JavaScript</strong><span class="quest-title">Order half a coffee</span>
+          <span class="quest-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="quest-body">
+          <p>Start with an empty order. Add two Espressos, then change the quantity to <code>1.5</code> and click <strong>Add to Order</strong> again. Look for an error and check that the total stays at <strong>£5.00</strong>.</p>
+          <div class="quest-actions">
+            <a href="js-demo.html#addBtn" target="_blank" rel="noopener">Open JavaScript demo ↗</a>
+            <button type="button" aria-pressed="false" hidden>Mark done</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <section id="about" class="about-section">
       <div class="showcase-header">
         <span class="showcase-label">The Person</span>
@@ -1198,25 +312,8 @@ themeBtn.addEventListener('click', function () {
     </section>
   </main>
 
-  <!-- Opening Hours Modal for Bootstrap Showcase Tab -->
-  <div id="bsHoursModal" class="bs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bsModalTitle">
-    <div class="bs-modal-dialog">
-      <div class="bs-modal-header">
-        <h3 id="bsModalTitle">Coffee Shop &mdash; Opening Hours</h3>
-        <button type="button" class="bs-modal-close" data-bs-close-modal="true" aria-label="Close">&times;</button>
-      </div>
-      <div class="bs-modal-body">
-        <p><strong>Monday to Friday:</strong> 7:00am &ndash; 6:00pm</p>
-        <p><strong>Saturday and Sunday:</strong> 9:00am &ndash; 4:00pm</p>
-      </div>
-      <div class="bs-modal-footer">
-        <button type="button" class="btn-coffee" data-bs-close-modal="true">Close</button>
-      </div>
-    </div>
-  </div>
-
   <footer>
-    <p>&copy; 2025 Shreejal Gautam &mdash; CET138 Assignment 1</p>
+    <p>&copy; 2025 Shreejal Gautam | CET138 Assignment 1</p>
   </footer>
 
   <script src="script.js"></script>

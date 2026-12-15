@@ -1,12 +1,4 @@
-/* ============================================================
-   CET138 ePortfolio — Shared JavaScript
-   Powers:
-   1. Order Calculator & JS mini-demos (used by index.html #showcase & js-demo.html)
-   2. Interactive Showcase tab switcher & deep-linking (#showcase)
-   3. Showcase live demos (HTML form preview, CSS box model, Bootstrap modal)
-   4. About Me skill bars & code-chunk copy buttons
-   ============================================================ */
-
+/* Shared demos, skill bars and code copy buttons */
 /* ============================================================
    1. ORDER CALCULATOR (DOM selection, events, validation, state)
    ============================================================ */
@@ -46,7 +38,7 @@
     const qty = Number(qtyInput.value);
 
     const optionText = drinkSelect.options[drinkSelect.selectedIndex].text;
-    const drinkName  = optionText.split(/[—:]/)[0].trim();
+    const drinkName  = optionText.split(':')[0].trim();
 
     // Validation
     if (!Number.isSafeInteger(qty) || qty < 1) {
@@ -164,156 +156,8 @@
         emailInput.style.borderColor = '#a93226';
       } else {
         emailMsg.className = 'js-msg js-msg-ok';
-        emailMsg.textContent = 'Valid email address — ready to subscribe!';
+        emailMsg.textContent = 'Valid email address. Ready to subscribe!';
         emailInput.style.borderColor = '#2e7d32';
-      }
-    });
-  }
-})();
-
-
-/* ============================================================
-   2. SHOWCASE TABS & HASH NAVIGATION (index.html #showcase)
-   ============================================================ */
-(function initShowcase() {
-  const showcase = document.getElementById('showcase');
-  if (!showcase) return;
-
-  const tabButtons = showcase.querySelectorAll('.t-btn[data-tab]');
-  const tabPanels  = showcase.querySelectorAll('.t-panel');
-  const validTabs  = ['html', 'css', 'js', 'bootstrap'];
-
-  function activateTab(tabName, options) {
-    const opts = options || {};
-    const target = validTabs.includes(tabName) ? tabName : 'html';
-
-    tabButtons.forEach(function (btn) {
-      const isMatch = btn.dataset.tab === target;
-      btn.classList.toggle('on', isMatch);
-      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-    });
-
-    tabPanels.forEach(function (panel) {
-      const isMatch = panel.id === 'tab-' + target;
-      panel.classList.toggle('on', isMatch);
-    });
-
-    if (opts.updateHash) {
-      const newHash = '#showcase-' + target;
-      if (window.location.hash !== newHash) {
-        history.replaceState(null, '', newHash);
-      }
-    }
-
-    if (opts.scroll) {
-      showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  // Tab button clicks
-  tabButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activateTab(btn.dataset.tab, { updateHash: true, scroll: false });
-    });
-  });
-
-  // Navbar & Contents links that open a specific showcase tab
-  document.querySelectorAll('[data-open-tab]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      activateTab(link.dataset.openTab, { updateHash: true, scroll: true });
-    });
-  });
-
-  // Handle direct links like index.html#showcase-css or #showcase
-  function syncFromHash(shouldScroll) {
-    const hash = window.location.hash.toLowerCase();
-    if (hash.startsWith('#showcase-')) {
-      const requested = hash.replace('#showcase-', '');
-      if (validTabs.includes(requested)) {
-        activateTab(requested, { updateHash: false, scroll: shouldScroll });
-      }
-    } else if (hash === '#showcase' && shouldScroll) {
-      showcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  window.addEventListener('hashchange', function () {
-    syncFromHash(true);
-  });
-
-  syncFromHash(Boolean(window.location.hash));
-
-  /* ---- HTML tab: prevent reload on demo form submit ---- */
-  const rawForm    = document.getElementById('rawDemoForm');
-  const rawFormMsg = document.getElementById('rawFormMsg');
-  if (rawForm && rawFormMsg) {
-    rawForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      rawFormMsg.textContent = 'Form validated by browser HTML5 attributes (demo only — no server request sent).';
-    });
-    rawForm.addEventListener('reset', function () {
-      rawFormMsg.textContent = '';
-    });
-  }
-
-  /* ---- Bootstrap tab: menu buttons, nav links & Opening Hours modal ---- */
-  const bsFeedback   = document.getElementById('bsDemoFeedback');
-  const bsModal      = document.getElementById('bsHoursModal');
-  const bsOpenBtn    = document.getElementById('bsOpenModalBtn');
-
-  function openBsModal() {
-    if (bsModal) {
-      bsModal.classList.add('open');
-    }
-  }
-
-  function closeBsModal() {
-    if (bsModal) {
-      bsModal.classList.remove('open');
-    }
-  }
-
-  showcase.querySelectorAll('[data-bs-add]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (bsFeedback) {
-        bsFeedback.textContent = 'Selected ' + btn.dataset.bsAdd + ' — try the JavaScript tab for the full Order Calculator.';
-      }
-    });
-  });
-
-  showcase.querySelectorAll('[data-bs-demo-link]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      if (bsFeedback) {
-        bsFeedback.textContent = link.dataset.bsDemoLink;
-      }
-    });
-  });
-
-  showcase.querySelectorAll('[data-bs-demo-open-modal]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      event.preventDefault();
-      openBsModal();
-    });
-  });
-
-  if (bsOpenBtn) {
-    bsOpenBtn.addEventListener('click', openBsModal);
-  }
-
-  if (bsModal) {
-    bsModal.querySelectorAll('[data-bs-close-modal]').forEach(function (btn) {
-      btn.addEventListener('click', closeBsModal);
-    });
-    bsModal.addEventListener('click', function (event) {
-      if (event.target === bsModal) {
-        closeBsModal();
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && bsModal.classList.contains('open')) {
-        closeBsModal();
       }
     });
   }
@@ -441,4 +285,110 @@
       }
     });
   });
+})();
+
+/* Interactive illustration only. No requests leave the browser. */
+(function initRequestTrace() {
+  const trace = document.querySelector('#demo-guide .trace');
+  if (!trace) return;
+
+  const run = trace.querySelector('.trace-run');
+  const next = trace.querySelector('.trace-next');
+  const description = trace.querySelector('p');
+  const steps = [
+    'The browser asks the server for the menu.',
+    'The server asks the database for available items and prices.',
+    'The database returns the matching items and prices to the server.',
+    'The server sends the menu back to the browser as JSON.',
+    'The browser displays the menu. The request is complete.'
+  ];
+  let step = -1;
+  let timer = null;
+
+  function showStep(index) {
+    step = index;
+    trace.dataset.step = String(step);
+    description.textContent = (step + 1) + ' / ' + steps.length + ' · ' + steps[step];
+    if (step === steps.length - 1) pause();
+  }
+
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    run.textContent = step === steps.length - 1 ? '↻  Replay' : '▶  Resume';
+  }
+
+  run.addEventListener('click', function () {
+    if (timer !== null) return pause();
+    if (step < 0 || step === steps.length - 1) showStep(0);
+    run.textContent = 'Ⅱ  Pause';
+    timer = setInterval(function () { showStep(step + 1); }, 2600);
+  });
+
+  next.addEventListener('click', function () {
+    pause();
+    showStep((step + 1) % steps.length);
+  });
+  trace.querySelector('.trace-controls').hidden = false;
+})();
+
+(function initChallenges() {
+  const section = document.getElementById('challenges');
+  if (!section) return;
+  const cards = Array.from(section.querySelectorAll('.quest'));
+  const pick = section.querySelector('.quest-pick');
+  const meter = section.querySelector('progress');
+  const status = section.querySelector('[role="status"]');
+  const key = 'cet138.challenges.v1';
+  let saved = '';
+  try { saved = localStorage.getItem(key) || ''; } catch { /* Storage is optional. */ }
+  const done = cards.map((_, i) => saved[i] === '1');
+
+  function render() {
+    const count = done.filter(Boolean).length;
+    meter.value = count;
+    status.textContent = count === cards.length ? '★ All five complete!' : count + ' of ' + cards.length + ' complete';
+    pick.textContent = count === cards.length ? '↻  Play again' : '⚄  Surprise me';
+    cards.forEach((card, i) => {
+      const button = card.querySelector('button');
+      card.classList.toggle('is-done', done[i]);
+      card.querySelector('.quest-number').textContent = done[i] ? '✓' : String(i + 1).padStart(2, '0');
+      card.querySelector('summary').setAttribute('aria-label',
+        card.querySelector('strong').textContent + ', ' + card.querySelector('.quest-title').textContent + (done[i] ? ', complete' : ''));
+      button.setAttribute('aria-pressed', String(done[i]));
+      button.textContent = done[i] ? '✓ Done · Undo' : 'Mark done';
+    });
+  }
+
+  function update() {
+    render();
+    try { localStorage.setItem(key, done.map(Number).join('')); } catch { /* Keep progress in memory. */ }
+  }
+
+  cards.forEach((card, i) => {
+    const button = card.querySelector('button');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      done[i] = !done[i];
+      update();
+    });
+  });
+
+  pick.addEventListener('click', () => {
+    if (done.every(Boolean)) {
+      done.fill(false);
+      update();
+    }
+    const remaining = cards.filter((_, i) => !done[i]);
+    const closed = remaining.filter(card => !card.open);
+    const choices = closed.length ? closed : remaining;
+    const selected = choices[Math.floor(Math.random() * choices.length)];
+    cards.forEach(card => { card.open = card === selected; });
+    selected.querySelector('summary').focus({ preventScroll: true });
+    selected.scrollIntoView({ block: 'nearest' });
+  });
+
+  pick.hidden = false;
+  section.querySelector('.quest-score').hidden = false;
+  render();
 })();

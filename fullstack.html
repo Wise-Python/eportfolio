@@ -13,11 +13,11 @@
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#fullstack">Full Stack</a></li>
-        <li><a href="index.html#showcase-html">HTML</a></li>
-        <li><a href="index.html#showcase-css">CSS</a></li>
-        <li><a href="index.html#showcase-js">JavaScript</a></li>
-        <li><a href="index.html#showcase-bootstrap">Bootstrap</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html-demo.html">HTML</a></li>
+        <li><a href="css-demo.html">CSS</a></li>
+        <li><a href="js-demo.html">JavaScript</a></li>
+        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
       </ul>
     </nav>
   </header>
@@ -75,25 +75,22 @@
     </section>
 
     <section>
-      <h2>How the Layers Work Together</h2>
+      <h2>The request–response cycle</h2>
+      <p>The browser sends an HTTP request to the server. If the server needs stored information, it queries the database and uses the result to build a response. In this example, the response contains JSON.</p>
+      <figure class="cycle">
+        <img src="request-response.png" width="1050" height="155" alt="The browser sends an HTTP request to the server, which queries the database. Data returns to the server, which sends a JSON response to the browser.">
+      </figure>
 
-      <div class="stack-diagram">
-        <div class="stack-box stack-browser">BROWSER (Frontend) : HTML, CSS, JavaScript, Bootstrap</div>
-        <div class="stack-arrow">&darr; HTTP request</div>
-        <div class="stack-box stack-server">SERVER (Backend) : Node.js, routing, business logic, authentication</div>
-        <div class="stack-arrow">&darr; database query</div>
-        <div class="stack-box stack-db">DATABASE : MySQL or MongoDB</div>
-        <div class="stack-arrow">&uarr; data returned</div>
-        <div class="stack-box stack-server">SERVER : formats data as JSON and sends an HTTP response</div>
-        <div class="stack-arrow">&uarr; response</div>
-        <div class="stack-box stack-browser">BROWSER : JavaScript updates the page without a full reload</div>
+      <div class="info-box" role="region" aria-labelledby="order-flow-title">
+        <h3 id="order-flow-title">One order, two flows</h3>
+        <p><strong>What happens now:</strong> Add two Espressos in the <a href="js-demo.html#addBtn">calculator</a>. JavaScript shows a £5.00 total. Refresh and the order disappears because it is stored only in browser memory.</p>
+        <p class="fs-explain-second"><strong>What a server would do (proposed):</strong> The browser would send the product ID and quantity. The server would validate the quantity, look up the price, save the order to a database, and return an order number. The saved order would still be available after a refresh.</p>
       </div>
 
-      <h3>Worked example: ordering a coffee</h3>
+      <h3>How a server could process a coffee order</h3>
       <ol>
         <li>The user clicks <em>Add to Order</em> on the Coffee Shop menu.</li>
-        <li><strong>JavaScript</strong> validates the input and either updates the page
-            directly or sends an HTTP request to the server.</li>
+        <li><strong>JavaScript</strong> validates the input and sends an HTTP request to the server.</li>
         <li>The <strong>server</strong> checks stock and prices, then queries the
             <strong>database</strong> to create a new order record.</li>
         <li>The server returns a <strong>JSON</strong> response confirming the order.</li>
@@ -120,13 +117,13 @@
         written explanations here show that I understand where those technologies
         sit within the wider stack.
       </p>
-      <p><a href="index.html#fullstack">Back to Portfolio</a></p>
+      <p><a href="index.html#demo-guide">Back to Home</a></p>
     </section>
 
   </main>
 
   <footer>
-    <p>&copy; 2025 Shreejal Gautam &mdash; CET138 Assignment 1</p>
+    <p>&copy; 2025 Shreejal Gautam | CET138 Assignment 1</p>
   </footer>
 
 </body>
