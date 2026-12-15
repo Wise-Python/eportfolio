@@ -68,7 +68,7 @@
       <ul>
         <li><a href="fullstack.html">Full Stack</a><span>Trace a coffee order in the diagram, then compare it with the <a href="js-demo.html#addBtn">browser-only calculator</a>: refreshing clears the order because no server or database stores it.</span></li>
         <li><a href="html-demo.html#contact">HTML</a><span>Enter a name, try an invalid email, then a valid one: the browser checks the form without sending it to a server.</span></li>
-        <li><a href="css-demo.html#menu">CSS</a><span>Resize the window: the homepage hero and About grids switch to one column at 780 px, and the demo menu cards stack at 600 px.</span></li>
+        <li><a href="css-demo.html#box-model">CSS</a><span>Adjust the padding, border and margin of a 180px box. Then resize the window to see the <a href="css-demo.html#menu">menu cards</a> stack at 600px.</span></li>
         <li><a href="bootstrap-demo.html">Bootstrap</a><span>Try the navbar toggle at 991 px and compare it at 992 px, then open View Opening Hours and close it with Escape.</span></li>
         <li><a href="js-demo.html#addBtn">JavaScript</a><span>Add two Espressos, then enter <code>1.5</code> and click Add to Order: an error appears and the total stays at £5.00.</span></li>
       </ul>
@@ -517,18 +517,48 @@
 
                 <h4 class="css-subhead">1. The Box Model</h4>
                 <p>
-                  Every element is a rectangular box made of four layers:
-                  <strong>content</strong> (innermost), <strong>padding</strong> (space inside
-                  the border), <strong>border</strong>, and <strong>margin</strong> (space outside
-                  the border). The gold area below is the content, the brown band is the border,
-                  and the space around it is the margin.
+                  With <code>box-sizing: border-box</code>, the box stays 180px wide.
+                  Increase the <strong>padding</strong> or <strong>border</strong> to see how much room remains for the
+                  <strong>content</strong>. The <strong>margin</strong> adds space outside the border.
                 </p>
-                <div class="box-model-demo">
-                  content + padding
+
+                <div class="box-lab">
+                  <div class="box-preview">
+                    <div class="box-margin">
+                      <div class="box-model-demo">
+                        <span class="box-content">Content</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <form class="box-controls" aria-label="Box model controls">
+                    <div class="box-toolbar">
+                      <strong>Adjust spacing</strong>
+                      <button type="reset" class="btn-coffee-outline">Reset</button>
+                    </div>
+                    <div class="box-control">
+                      <label for="box-padding">Padding</label>
+                      <input id="box-padding" type="range" name="padding" min="0" max="48" value="16">
+                      <span data-box-value="padding" aria-hidden="true">16px</span>
+                    </div>
+                    <div class="box-control">
+                      <label for="box-border">Border</label>
+                      <input id="box-border" type="range" name="borderWidth" min="0" max="16" value="2">
+                      <span data-box-value="borderWidth" aria-hidden="true">2px</span>
+                    </div>
+                    <div class="box-control">
+                      <label for="box-margin">Margin</label>
+                      <input id="box-margin" type="range" name="margin" min="0" max="40" value="8">
+                      <span data-box-value="margin" aria-hidden="true">8px</span>
+                    </div>
+                  </form>
+
+                  <div class="box-widths" role="status" aria-atomic="true">
+                    <span>Content <strong id="content-width">144px</strong></span>
+                    <span>Border box <strong id="border-box-width">180px</strong></span>
+                    <span>With margin <strong id="margin-box-width">196px</strong></span>
+                  </div>
                 </div>
-                <p>
-                  CSS used: <code>padding: 22px; border: 8px solid; margin: 20px auto;</code>
-                </p>
 
                 <h4 class="css-subhead">2. Flexbox Layout (Hover Cards to Lift)</h4>
                 <p>
@@ -637,9 +667,11 @@
 }
 
 .box-model-demo {
-  margin: 20px auto;
-  padding: 22px;
-  border: 8px solid var(--coffee-medium);
+  box-sizing: border-box;
+  width: 180px;
+  padding: <span data-box-value="padding">16px</span>;
+  border: <span data-box-value="borderWidth">2px</span> solid var(--coffee-medium);
+  margin: <span data-box-value="margin">8px</span>;
   background: var(--accent);
 }</code></pre>
                 </div>
@@ -663,7 +695,7 @@
 
 @media (max-width: 600px) {
   header { flex-direction: column; text-align: center; }
-  .card  { width: 100%; margin: 8px 0; }
+  .card { box-sizing: border-box; width: 100%; margin: 8px 0; }
 }</code></pre>
                 </div>
               </div>

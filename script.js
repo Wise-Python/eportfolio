@@ -3,7 +3,7 @@
    Powers:
    1. Order Calculator & JS mini-demos (used by index.html #showcase & js-demo.html)
    2. Interactive Showcase tab switcher & deep-linking (#showcase)
-   3. Showcase live demos (HTML form preview, Bootstrap modal)
+   3. Showcase live demos (HTML form preview, CSS box model, Bootstrap modal)
    4. About Me skill bars & code-chunk copy buttons
    ============================================================ */
 
@@ -317,6 +317,47 @@
       }
     });
   }
+})();
+
+
+/* ============================================================
+   2b. CSS BOX MODEL (homepage showcase and css-demo.html)
+   ============================================================ */
+(function initBoxModel() {
+  const controls = document.querySelector('.box-controls');
+  if (!controls) return;
+
+  const box = document.querySelector('.box-model-demo');
+  const sliders = controls.querySelectorAll('input[type="range"]');
+  // The declared width is available even when the CSS tab is hidden.
+  const width = parseFloat(getComputedStyle(box).width);
+
+  function updateBox() {
+    sliders.forEach(function (slider) {
+      const value = slider.value + 'px';
+      box.style[slider.name] = value;
+      slider.setAttribute('aria-valuetext', slider.value + (slider.value === '1' ? ' pixel' : ' pixels'));
+
+      // Keep the label and the copyable CSS example in sync.
+      document.querySelectorAll('[data-box-value="' + slider.name + '"]').forEach(function (el) {
+        el.textContent = value;
+      });
+    });
+
+    const { padding, borderWidth, margin } = controls.elements;
+    const inside = width - 2 * (padding.valueAsNumber + borderWidth.valueAsNumber);
+    const outside = width + 2 * margin.valueAsNumber;
+    document.getElementById('content-width').textContent = inside + 'px';
+    document.getElementById('border-box-width').textContent = width + 'px';
+    document.getElementById('margin-box-width').textContent = outside + 'px';
+  }
+
+  controls.addEventListener('input', updateBox);
+  controls.addEventListener('reset', function () {
+    // The browser restores the initial values after the reset event.
+    requestAnimationFrame(updateBox);
+  });
+  updateBox();
 })();
 
 

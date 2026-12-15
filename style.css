@@ -603,17 +603,143 @@ footer p { margin: 0; }
   scroll-margin-top: 20px;
 }
 
-/* ---------- 11. CSS DEMO: visible box-model illustration ---------- */
+/* ---------- 11. Interactive CSS box model ---------- */
+.box-lab {
+  --margin-pattern: repeating-linear-gradient(135deg, #f9e1d3 0 4px, #efc5ac 4px 6px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--coffee-dark);
+  overflow: hidden;
+}
+
+.box-preview {
+  display: grid;
+  place-items: center;
+  min-height: 252px;
+  background: radial-gradient(#dfd5c6 0.9px, transparent 1px) center / 12px 12px #fcfaf6;
+}
+
+/* A flex wrapper keeps all four margins visible, even at zero padding. */
+.box-margin {
+  display: flex;
+  background: var(--margin-pattern);
+  outline: 1px dashed #b46a42;
+}
+
 .box-model-demo {
-  width: 100%;
-  max-width: 420px;
-  margin: 20px auto;
-  padding: 22px;                        /* padding  */
-  border: 8px solid var(--coffee-medium); /* border */
-  background: var(--accent);            /* content  */
+  box-sizing: border-box;
+  width: 180px;
+  padding: 16px;
+  border: 2px solid var(--coffee-medium);
+  margin: 8px;
+  background: var(--accent);
+}
+
+.box-content {
+  display: block;
+  background: #fff;
   text-align: center;
-  font-weight: bold;
-  border-radius: 6px;
+  font: bold 12px/36px "Segoe UI", Arial, sans-serif;
+}
+
+.box-controls {
+  display: grid;
+  gap: 10px;
+  padding: 18px 24px;
+  border-left: 1px solid var(--border);
+}
+
+.box-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box-toolbar button {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+}
+
+.box-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.box-control label::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.box-control label[for="box-border"]::before { background: var(--coffee-medium); }
+.box-control label[for="box-margin"]::before { background: var(--margin-pattern); }
+
+.box-control input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--coffee-medium);
+  cursor: pointer;
+}
+
+.box-control span,
+.box-widths strong {
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.box-widths {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  background: var(--coffee-dark);
+  color: var(--cream);
+  font-size: 0.85rem;
+  padding: 10px 0;
+}
+
+.box-widths span + span {
+  border-left: 1px solid var(--coffee-medium);
+}
+
+.box-widths strong {
+  display: block;
+  font-size: 1rem;
+  color: #ffda99;
+}
+
+@media (max-width: 700px) {
+  .box-lab { grid-template-columns: minmax(0, 1fr); }
+  .box-controls {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .box-control {
+    grid-template-columns: auto minmax(0, 1fr) 2.6em;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 0.82rem;
+  }
+  .box-control label { width: 72px; }
+  .box-control input { grid-area: auto; }
+  .box-control span { text-align: right; }
+  .box-widths { font-size: 0.75rem; }
+  #tab-css .tab-scroll-body { max-height: 500px; padding-right: 0; }
 }
 
 /* ---------- 12. INTERACTIVE SHOWCASE TABS (index.html #showcase) ----------
@@ -1802,6 +1928,7 @@ footer p { margin: 0; }
   }
 
   .card {
+    box-sizing: border-box;
     width: 100%;
     margin: 8px 0;
   }
@@ -1846,4 +1973,14 @@ footer p { margin: 0; }
   .tab-scroll-body {
     max-height: 380px;
   }
+}
+
+/* Leave space for the 180px box plus two 40px margins on small phones. */
+@media (max-width: 390px) {
+  .css-demo { padding: 12px; }
+  .box-lab { margin-inline: -12px; }
+}
+
+@media (max-width: 360px) {
+  #tab-css .tab-scroll-body { margin-inline: -12px; }
 }
