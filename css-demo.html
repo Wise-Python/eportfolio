@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CSS Demo</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#fullstack">Full Stack</a></li>
+        <li><a href="index.html#showcase-html">HTML</a></li>
+        <li><a href="index.html#showcase-css">CSS</a></li>
+        <li><a href="index.html#showcase-js">JavaScript</a></li>
+        <li><a href="index.html#showcase-bootstrap">Bootstrap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>
+        This page uses the <strong>same HTML content</strong> as the previous
+        section, but with a stylesheet applied (<code>style.css</code>).
+        The five things demonstrated below are: <strong>selectors</strong>,
+        the <strong>box model</strong>, <strong>flexbox</strong>,
+        <strong>colours and typography</strong>, and a
+        <strong>responsive media query</strong>.
+      </p>
+      <p>
+        Try resizing your browser window narrower than 600 pixels to see the
+        responsive behaviour.
+      </p>
+    </section>
+
+    <!-- ============ BOX MODEL DEMONSTRATION ============ -->
+    <section>
+      <h2>1. The Box Model</h2>
+      <p>
+        Every element is a rectangular box made of four layers:
+        <strong>content</strong> (innermost), <strong>padding</strong>
+        (space inside the border), <strong>border</strong>, and
+        <strong>margin</strong> (space outside the border, pushing other
+        elements away). The gold area below is the content, the brown band is
+        the border, and the space around it is the margin.
+      </p>
+
+      <div class="box-model-demo">
+        content + padding
+      </div>
+
+      <p>
+        The CSS is:
+        <code>padding: 22px; border: 8px solid; margin: 20px auto;</code>.
+        Padding pushes the border away from the text, while margin pushes other
+        elements away from this box.
+      </p>
+    </section>
+
+    <!-- ============ FLEXBOX DEMONSTRATION ============ -->
+    <section>
+      <h2>2. Flexbox Layout</h2>
+      <p>
+        The three cards below sit inside <code>.menu-container</code>, which is
+        a flex container. Because it has
+        <code>display: flex</code> and <code>flex-wrap: wrap</code>, the cards
+        lay out in a row and move onto a new line when there is not enough
+        width. <code>justify-content: center</code> centres the group and
+        <code>gap</code> adds even space between the cards without margins.
+      </p>
+
+      <div id="menu" class="menu-container">
+
+        <div class="card">
+          <h3>Espresso</h3>
+          <p>Single shot, rich and strong.</p>
+          <span class="price">&pound;2.50</span>
+        </div>
+
+        <div class="card">
+          <h3>Latte</h3>
+          <p>Espresso with steamed milk.</p>
+          <span class="price">&pound;3.20</span>
+        </div>
+
+        <div class="card">
+          <h3>Croissant</h3>
+          <p>Butter croissant, baked fresh.</p>
+          <span class="price">&pound;2.00</span>
+        </div>
+
+      </div>
+
+      <p>
+        Each card also demonstrates the box model
+        (<code>padding: 18px; border: 2px solid; margin: 12px</code>) and a
+        <code>:hover</code> pseudo-class, which lifts the card using a
+        <code>transform</code> when the mouse is over it.
+      </p>
+    </section>
+
+    <!-- ============ SELECTORS DEMONSTRATION ============ -->
+    <section>
+      <h2>3. Selector Types Used</h2>
+      <ul>
+        <li>
+          <strong>Element selector</strong> : <code>body { ... }</code>,
+          <code>header { ... }</code>: applies to every element of that tag.
+        </li>
+        <li>
+          <strong>Class selector</strong> : <code>.card { ... }</code>,
+          <code>.menu-container { ... }</code>: applies to any element with
+          that class, so it can be reused many times.
+        </li>
+        <li>
+          <strong>ID selector</strong> : <code>#menu { ... }</code>:
+          applies to one unique element.
+        </li>
+        <li>
+          <strong>Descendant selector</strong> : 
+          <code>nav ul li a { ... }</code>: targets links inside the navigation
+          list only, without affecting other links on the page.
+        </li>
+        <li>
+          <strong>Pseudo-class</strong> : <code>.card:hover</code> and
+          <code>a:hover</code>: styles applied only in a particular state.
+        </li>
+        <li>
+          <strong>Custom properties</strong> :
+          <code>:root { --coffee-dark: #3e2723; }</code>: define the brand
+          colours once and reuse them everywhere with <code>var()</code>.
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ RESPONSIVE DEMONSTRATION ============ -->
+    <section>
+      <h2>4. Responsive Design</h2>
+      <p>
+        The stylesheet ends with a media query:
+      </p>
+      <p>
+        <code>@media (max-width: 600px) { ... }</code>
+      </p>
+      <p>
+        Everything inside that block only applies when the viewport is 600
+        pixels wide or less, i.e. on a phone. In that range the
+        header switches from a row to a column, the navigation links centre
+        themselves, and each card becomes full width. This is a mobile-first
+        approach to making one page usable on every screen size.
+      </p>
+    </section>
+
+    <!-- ============ KEY CSS CODE CHUNKS ============ -->
+    <section id="code-chunks">
+      <h2>5. Key CSS Code Chunks</h2>
+      <p>
+        Below are the core CSS rules from <code>style.css</code> powering the
+        colour palette, box model, flexbox layout, hover state, and mobile media
+        query on this page.
+      </p>
+
+      <div class="code-chunks">
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="code-lang">style.css : Custom Properties &amp; Box Model</span>
+            <button type="button" class="copy-code-btn">Copy</button>
+          </div>
+          <pre><code>:root {
+  --coffee-dark:   #3e2723;
+  --coffee-medium: #6d4c41;
+  --cream:         #f5f0e8;
+  --accent:        #c8a165;
+  --text:          #2b2b2b;
+  --border:        #d8cfc0;
+}
+
+.box-model-demo {
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto;                      /* margin  */
+  padding: 22px;                          /* padding */
+  border: 8px solid var(--coffee-medium); /* border  */
+  background: var(--accent);              /* content */
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="code-lang">style.css : Flexbox Container &amp; Hover Transition</span>
+            <button type="button" class="copy-code-btn">Copy</button>
+          </div>
+          <pre><code>.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card {
+  border: 2px solid var(--coffee-medium);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 12px;
+  width: 210px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-header">
+            <span class="code-lang">style.css : Responsive Media Query</span>
+            <button type="button" class="copy-code-btn">Copy</button>
+          </div>
+          <pre><code>@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .menu-container {
+    flex-direction: column;
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPLANATION ============ -->
+    <section class="explain">
+      <h2>What This Demonstrates</h2>
+      <p>
+        This page shows that I understand the difference between
+        <strong>structure</strong> (HTML) and <strong>presentation</strong>
+        (CSS), and that a single HTML document can be completely re-skinned by
+        an external stylesheet. I have demonstrated the box model, flexbox for
+        one-dimensional layout, the main selector types, custom properties for
+        maintainable colour schemes, hover states for user feedback, and a media
+        query for responsive behaviour.
+      </p>
+      <p>
+        Separating CSS into an external file also means the same styles apply
+        across every page in the portfolio, which is how real projects avoid
+        duplication.
+      </p>
+      <p><a href="index.html#showcase-css">Back to Showcase</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Shreejal Gautam — CET138 Assignment 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

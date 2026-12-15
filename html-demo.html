@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Demo</title>
+  <!-- NOTE: no stylesheet is linked. This page is deliberately unstyled
+       to demonstrate the HTML structure on its own. -->
+</head>
+<body>
+
+  <!-- ============ HEADER AND NAVIGATION ============ -->
+  <header>
+    <h1>Welcome to Our Coffee Shop</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#code-chunks">Code Chunks</a></li>
+        <li><a href="index.html#showcase-html">Back to Showcase</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about">
+      <article>
+        <h2>About Us</h2>
+        <p>
+          Our independent coffee shop has been serving
+          <strong>freshly roasted</strong> beans since <time datetime="2020">2020</time>.
+          We source our coffee ethically and roast it on site every morning.
+        </p>
+        <ul>
+          <li>Ethically sourced single-origin coffee</li>
+          <li>Fresh pastries baked daily</li>
+          <li>Free Wi-Fi and study space</li>
+        </ul>
+
+        <blockquote>
+          <p>&ldquo;Best espresso near campus and a quiet corner to get coursework done.&rdquo;</p>
+          <footer>&mdash; <cite>Local Student Review</cite></footer>
+        </blockquote>
+      </article>
+
+      <aside>
+        <h3>Opening Hours</h3>
+        <dl>
+          <dt>Monday to Friday</dt>
+          <dd><time datetime="07:00">7:00am</time> to <time datetime="18:00">6:00pm</time></dd>
+          <dt>Saturday and Sunday</dt>
+          <dd><time datetime="09:00">9:00am</time> to <time datetime="16:00">4:00pm</time></dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- ============ MENU SECTION (TABLE) ============ -->
+    <section id="menu">
+      <h2>Menu</h2>
+      <table border="1">
+        <caption>Drinks and prices</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Description</th>
+            <th scope="col">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Espresso</td>
+            <td>Single shot, rich and strong</td>
+            <td>&pound;2.50</td>
+          </tr>
+          <tr>
+            <td>Latte</td>
+            <td>Espresso with steamed milk</td>
+            <td>&pound;3.20</td>
+          </tr>
+          <tr>
+            <td>Croissant</td>
+            <td>Butter croissant, baked fresh</td>
+            <td>&pound;2.00</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Students receive 10% off with a valid ID card.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- ============ IMAGE / FIGURE ============ -->
+    <section>
+      <h2>Our Shop</h2>
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'%3E%3Crect width='400' height='220' fill='%23f5f0e8' stroke='%233e2723' stroke-width='2'/%3E%3Ctext x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='22' font-weight='bold' fill='%233e2723'%3ECoffee Shop%3C/text%3E%3Ctext x='50%25' y='62%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='14' fill='%236d4c41'%3EShop Floor%3C/text%3E%3C/svg%3E"
+             alt="The interior of the coffee shop" width="400" height="220">
+        <figcaption>The coffee shop floor.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ CONTACT FORM ============ -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <address>
+        Coffee Shop, 14 High Street, Sunderland<br>
+        Email: <a href="mailto:hello@coffeeshop.example">hello@coffeeshop.example</a>
+      </address>
+
+      <form id="contactForm" action="#" method="post">
+
+        <p>
+          <label for="name">Name:</label><br>
+          <input type="text" id="name" name="name"
+                 placeholder="Your full name" required>
+        </p>
+
+        <p>
+          <label for="email">Email:</label><br>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" required>
+        </p>
+
+        <p>
+          <label for="drink">Favourite drink:</label><br>
+          <select id="drink" name="drink">
+            <option value="espresso">Espresso</option>
+            <option value="latte">Latte</option>
+            <option value="croissant">Croissant</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="message">Message:</label><br>
+          <textarea id="message" name="message" rows="5" cols="40"
+                    placeholder="How can we help?"></textarea>
+        </p>
+
+        <p>
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">Sign me up for the newsletter</label>
+        </p>
+
+        <p>
+          <button type="submit">Send Message</button>
+          <button type="reset">Clear</button>
+        </p>
+
+        <p id="formStatus" aria-live="polite"></p>
+
+      </form>
+    </section>
+
+    <!-- ============ KEY HTML CODE CHUNKS ============ -->
+    <section id="code-chunks">
+      <h2>Key HTML Code Chunks</h2>
+      <p>
+        Below are the core HTML snippets used to build this unstyled page,
+        formatted using semantic <code>&lt;figure&gt;</code>,
+        <code>&lt;pre&gt;</code>, and <code>&lt;code&gt;</code> elements.
+      </p>
+
+      <figure>
+        <figcaption><strong>1. Semantic Landmarks &amp; Definition List</strong></figcaption>
+        <pre><code>&lt;article&gt;
+  &lt;h2&gt;About Us&lt;/h2&gt;
+  &lt;p&gt;
+    Our coffee shop serves &lt;strong&gt;freshly roasted&lt;/strong&gt; beans
+    since &lt;time datetime="2020"&gt;2020&lt;/time&gt;.
+  &lt;/p&gt;
+  &lt;blockquote&gt;
+    &lt;p&gt;&amp;ldquo;Best espresso near campus.&amp;rdquo;&lt;/p&gt;
+    &lt;footer&gt;&amp;mdash; &lt;cite&gt;Local Student Review&lt;/cite&gt;&lt;/footer&gt;
+  &lt;/blockquote&gt;
+&lt;/article&gt;
+
+&lt;aside&gt;
+  &lt;h3&gt;Opening Hours&lt;/h3&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;Monday to Friday&lt;/dt&gt;
+    &lt;dd&gt;&lt;time datetime="07:00"&gt;7:00am&lt;/time&gt; to &lt;time datetime="18:00"&gt;6:00pm&lt;/time&gt;&lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/aside&gt;</code></pre>
+      </figure>
+
+      <figure>
+        <figcaption><strong>2. Accessible Table Regions</strong></figcaption>
+        <pre><code>&lt;table border="1"&gt;
+  &lt;caption&gt;Drinks and prices&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Item&lt;/th&gt;
+      &lt;th scope="col"&gt;Description&lt;/th&gt;
+      &lt;th scope="col"&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Espresso&lt;/td&gt;
+      &lt;td&gt;Single shot, rich and strong&lt;/td&gt;
+      &lt;td&gt;&amp;pound;2.50&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan="3"&gt;Students receive 10% off with a valid ID card.&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      </figure>
+
+      <figure>
+        <figcaption><strong>3. Accessible Form Controls &amp; Native Validation</strong></figcaption>
+        <pre><code>&lt;form id="contactForm" action="#" method="post"&gt;
+  &lt;p&gt;
+    &lt;label for="name"&gt;Name:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" id="name" name="name" placeholder="Your full name" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="email" name="email" placeholder="you@example.com" required&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </figure>
+    </section>
+
+    <!-- ============ EXPLANATION ============ -->
+    <section>
+      <h2>What This Demonstrates</h2>
+
+      <h3>Semantic structure</h3>
+      <p>
+        The page uses <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+        <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+        <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>,
+        <code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>,
+        <code>&lt;time&gt;</code>, <code>&lt;address&gt;</code>,
+        <code>&lt;figure&gt;</code> and <code>&lt;footer&gt;</code> instead of
+        generic <code>&lt;div&gt;</code> elements. Semantic elements describe
+        the <em>meaning</em> of the content, which helps screen readers announce
+        landmarks to users and helps search engines understand the page.
+      </p>
+
+      <h3>Headings</h3>
+      <p>
+        There is exactly one <code>&lt;h1&gt;</code> (the shop name) and the
+        remaining headings descend in order (<code>&lt;h2&gt;</code> for each
+        section, <code>&lt;h3&gt;</code> for subsections). This creates a logical
+        document outline rather than using headings purely for their appearance.
+      </p>
+
+      <h3>Navigation with anchor links</h3>
+      <p>
+        The nav links use fragment identifiers such as <code>href="#menu"</code>
+        that jump to the element with <code>id="menu"</code>. The navigation is
+        marked up as a list, which is the conventional and accessible pattern.
+      </p>
+
+      <h3>Table structure</h3>
+      <p>
+        The menu uses <code>&lt;caption&gt;</code>,
+        <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and
+        <code>&lt;tfoot&gt;</code> so the table is divided into meaningful
+        regions. Header cells use <code>scope="col"</code> so assistive
+        technology can associate each price with the correct column.
+      </p>
+
+      <h3>Form accessibility</h3>
+      <p>
+        Every input has a <code>&lt;label&gt;</code> whose <code>for</code>
+        attribute matches the input's <code>id</code>, so clicking the label
+        focuses the field and screen readers announce the field name. The email
+        field uses <code>type="email"</code>, which gives free browser
+        validation, and <code>required</code> prevents empty submission.
+        Placeholders give hints but do not replace labels.
+      </p>
+
+      <h3>Meta tags</h3>
+      <p>
+        <code>lang="en"</code> tells browsers and screen readers the language,
+        and the viewport meta tag tells mobile browsers to scale the page to the
+        device width rather than showing a zoomed-out desktop layout.
+      </p>
+
+      <h3>Why this page is unstyled</h3>
+      <p>
+        No CSS is linked here on purpose, to show that the document has a
+        complete and meaningful structure before any styling is applied. The
+        next section applies CSS to this same content.
+      </p>
+
+      <p><a href="index.html#showcase-html">Back to Showcase</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Shreejal Gautam &mdash; CET138</p>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      formStatus.textContent = 'Form validated by browser HTML5 attributes (demo only, no server request sent).';
+    });
+    contactForm.addEventListener('reset', function () {
+      formStatus.textContent = '';
+    });
+  </script>
+
+</body>
+</html>
