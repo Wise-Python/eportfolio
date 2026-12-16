@@ -6,17 +6,52 @@
 .lab button:hover { border-color:var(--coffee-medium); background:var(--cream); }
 .lab button[aria-pressed=true], .lab button.primary { background:var(--ink); color:white; }
 .lab button.primary:hover { background:var(--coffee-medium); }
-#comparison button { flex:1 1 135px; }
+#comparison button[data-stage] { flex:1 1 135px; }
 #stage-note { padding:10px 14px; border-left:4px solid var(--accent); background:var(--cream); }
 #shop-preview { display:block; width:100%; border:0; }
 .lab small { display:block; margin-top:12px; color:var(--coffee-medium); }
 .lab label { display:grid; font-weight:600; gap:4px; }
 .lab input { width:6em; }
 .exchange { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0; }
-.exchange pre { background:#30211e; color:#fff7e8; margin:0; border-radius:12px; padding:16px; font: .91rem/1.5 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
-.exchange strong { display:block; color:#f2cf91; margin-bottom:8px; }
+.exchange pre { background:#30211e; color:#fff; margin:0; border-radius:12px; padding:16px; font: .91rem/1.5 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.exchange strong { display:block; color:#fff; margin-bottom:8px; }
 #records { background:var(--cream); border-radius:10px; padding:12px 16px; }
 #records h3 { margin:0; font-size:1rem; }
 #records p { margin:4px 0; }
 #records ul { padding-left:20px; margin:0; }
 @media(max-width:640px){.exchange{grid-template-columns:1fr}.lab{padding:16px}.lab .actions label{width:100%}}
+
+/* Homepage comparison dialog */
+html:has(#menu-comparison[open]) { overflow: hidden; }
+#menu-comparison {
+  box-sizing: border-box;
+  width: min(900px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: var(--text);
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 60px #28161245;
+}
+#menu-comparison::backdrop { background: rgb(33 19 15 / 62%); }
+.comparison-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(14px, 3vw, 26px);
+  background: var(--coffee-dark);
+}
+.comparison-bar h3 { margin: 0; color: white; font-size: clamp(1.1rem, 3vw, 1.5rem); }
+.comparison-bar button { background: #ffda99; border: 0; border-radius: 24px; white-space: nowrap; }
+.comparison-body { padding: clamp(14px, 3vw, 26px); }
+#menu-comparison button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  #menu-comparison .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #menu-comparison .actions button { font-size: .88rem; padding-inline: 4px; }
+}

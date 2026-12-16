@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Technologies</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="comparison.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Compare Technologies</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="fullstack.html">Full Stack</a></li>
+        <li><a href="html-demo.html">HTML</a></li>
+        <li><a href="css-demo.html">CSS</a></li>
+        <li><a href="js-demo.html">JavaScript</a></li>
+        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lab" id="comparison" aria-labelledby="compare-heading">
+      <p class="kicker">One menu · Four stages</p>
+      <h2 id="compare-heading">Build a coffee shop step by step</h2>
+      <p>Start with the product names and prices. Switch to CSS to see the layout change, then add two espressos in JavaScript and try the same order in Bootstrap.</p>
+      <nav class="lesson-nav" aria-label="Comparison sections">
+        <a href="#stages">Choose a stage</a>
+        <a href="#shop-preview">Menu preview</a>
+        <a href="#order-step">Order simulation</a>
+      </nav>
+
+      <div id="stages" class="actions" role="group" aria-label="Menu stage">
+        <button data-stage="0">1 · HTML</button>
+        <button data-stage="1">2 · CSS</button>
+        <button data-stage="2">3 · JavaScript</button>
+        <button data-stage="3">4 · Bootstrap</button>
+      </div>
+      <p id="stage-note" aria-live="polite"></p>
+      <iframe id="shop-preview" title="Coffee menu preview"></iframe>
+      <small id="order-step">Switching stages resets the total. Stage 4 loads Bootstrap from the web.</small>
+      <a href="fullstack.html#order-api">See how a server could handle the order →</a>
+    </section>
+
+    <div class="lesson-end">
+      <a href="index.html#demo-guide">← Back to Explore My Work</a>
+      <a href="index.html#challenges">Try the five demos →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Shreejal Gautam | CET138 Assignment 1</p>
+  </footer>
+
+</body>
+</html>

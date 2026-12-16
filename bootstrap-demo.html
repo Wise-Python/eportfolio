@@ -29,9 +29,6 @@
             <a class="nav-link active" aria-current="page" href="#menu">Menu</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="html-demo.html#about">About</a>
-          </li>
-          <li class="nav-item">
             <a class="nav-link" href="html-demo.html#contact">Contact</a>
           </li>
           <li class="nav-item">
@@ -50,6 +47,14 @@
         Built entirely with Bootstrap 5 classes, no custom CSS.
       </p>
     </div>
+
+    <nav class="lesson-nav d-flex flex-wrap gap-2 mb-4 justify-content-center" aria-label="Bootstrap topics">
+      <a class="btn btn-outline-dark rounded-pill fw-semibold" href="#menu">Menu</a>
+      <a class="btn btn-outline-dark rounded-pill fw-semibold" href="#hours">Opening hours</a>
+      <a class="btn btn-outline-dark rounded-pill fw-semibold" href="#questions">FAQs</a>
+      <a class="btn btn-outline-dark rounded-pill fw-semibold" href="#code-chunks">Code examples</a>
+      <a class="btn btn-outline-dark rounded-pill fw-semibold" href="#summary">Summary</a>
+    </nav>
 
     <!-- ============ 12-COLUMN GRID ============ -->
     <div id="menu" class="row g-4">
@@ -125,7 +130,7 @@
     </div>
 
     <!-- ============ BUTTON TO OPEN A MODAL ============ -->
-    <div class="text-center my-4">
+    <div id="hours" class="text-center my-4">
       <button class="btn btn-outline-dark" data-bs-toggle="modal"
               data-bs-target="#offerModal">
         View Opening Hours
@@ -170,7 +175,7 @@
     </div>
 
     <!-- ============ KEY BOOTSTRAP CODE CHUNKS ============ -->
-    <div class="card mt-5 shadow-sm">
+    <div id="code-chunks" class="card mt-5 shadow-sm">
       <div class="card-body">
         <h2 class="h4 card-title mb-2">Key Bootstrap 5 Code Chunks</h2>
         <p class="card-text text-muted small mb-3">
@@ -235,7 +240,7 @@
     </div>
 
     <!-- ============ EXPLANATION ============ -->
-    <div class="card mt-5 border-warning">
+    <div id="summary" class="card mt-5 border-warning">
       <div class="card-body">
         <h2 class="h4 card-title">What This Demonstrates</h2>
 
@@ -298,7 +303,10 @@
           Bootstrap&rsquo;s styling.
         </p>
 
-        <a href="index.html#demo-guide" class="btn btn-dark mt-2">Back to Home</a>
+        <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+          <a href="index.html#demo-guide" class="btn btn-outline-dark rounded-pill">Back to Home</a>
+          <a href="js-demo.html" class="btn btn-dark rounded-pill">Next up: JavaScript →</a>
+        </div>
       </div>
     </div>
 

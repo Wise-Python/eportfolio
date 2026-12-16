@@ -328,7 +328,7 @@ section h2 {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--accent);
+  color: #fff;
   letter-spacing: 0.03em;
 }
 
@@ -363,7 +363,7 @@ section h2 {
   background: transparent;
   padding: 0;
   border-radius: 0;
-  color: #f5ece1;
+  color: #fff;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.82rem;
   white-space: pre;
@@ -1785,7 +1785,7 @@ footer p { margin: 0; }
 .s-fill {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--coffee-medium), var(--accent));
+  background: var(--coffee-dark);
   border-radius: 999px;
   transition: width 0.8s ease;
 }
@@ -1975,7 +1975,7 @@ footer p { margin: 0; }
 .guide-grid a { text-decoration: none; }
 .guide-grid :is(a,button):focus-visible { outline: 3px solid #99601e; outline-offset: 4px; }
 .guide-feature {
-  background: radial-gradient(ellipse at top right, #80513b, transparent 69%), #35201d;
+  background: var(--coffee-dark);
   border-radius: 24px;
   padding: clamp(24px, 4vw, 42px);
   color: #fff6ea;
@@ -1986,7 +1986,7 @@ footer p { margin: 0; }
   align-items: center;
 }
 .guide-feature :is(a,button):focus-visible { outline-color: #ffe3ac; }
-.guide-feature h3 { color: #ffe39a; font-size: clamp(2.2rem, 5vw, 3.25rem); letter-spacing: -.035em; margin: 0; }
+.guide-feature h3 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.25rem); letter-spacing: -.035em; margin: 0; }
 .guide-feature a { color: inherit; }
 .guide-feature a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .trace svg { display: block; width: 100%; max-width: 440px; margin: auto; }
@@ -2019,7 +2019,7 @@ footer p { margin: 0; }
 .guide-feature .stack-open {
   display: inline-block;
   margin-top: 12px;
-  color: #ffe39a;
+  color: #fff;
   font-weight: 700;
 }
 .guide-links {
@@ -2182,16 +2182,17 @@ footer p { margin: 0; }
   gap: 24px;
 }
 .html-guide .html-intro {
-  background: radial-gradient(ellipse at right top, #764631, transparent 68%), #35201d;
+  background: var(--coffee-dark);
   color: #fff6ec;
   border: 0;
   grid-template-columns: 1.2fr 1fr;
   gap: 32px;
   margin-bottom: 12px;
 }
-.html-intro h1 { font-size: clamp(2.25rem, 4.6vw, 3rem); color: #ffe39a; letter-spacing: -.04em; margin: 8px 0 16px; }
+.html-intro h1 { font-size: clamp(2.25rem, 4.6vw, 3rem); color: #fff; letter-spacing: -.04em; margin: 8px 0 16px; }
 .lesson-label { color: #874b26; letter-spacing: .115em; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
-.html-intro .lesson-label, .lesson-source .lesson-label { color: #edc591; }
+.html-intro .lesson-label { color: #fff; }
+.lesson-source .lesson-label { color: #fff; }
 .element-map { margin: 0; background: #fffaf1; color: var(--coffee-dark); border-radius: 16px; padding: clamp(14px, 2vw, 24px); }
 .element-map figcaption { font-size: 1.12rem; font-weight: 700; }
 .tag-parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); text-align: center; gap: 4px; margin: 22px 0; font-size: .81rem; }
@@ -2222,7 +2223,7 @@ footer p { margin: 0; }
 .lesson-pair { align-items: stretch; gap: 18px; }
 .lesson-pair > *, .html-intro > * { min-width: 0; }
 .lesson-source, .lesson-result { margin: 0; padding: 20px; border-radius: 14px; }
-.lesson-source { background: #35231f; color: #ffdfac; }
+.lesson-source { background: #35231f; color: #fff; }
 .lesson-result { background: var(--cream); border: 1px solid var(--border); }
 .html-guide pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; font-size: .93rem; }
 .html-guide pre code { padding: 0; background: transparent; font-size: inherit; }
@@ -2257,4 +2258,31 @@ footer p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.html-guide) { scroll-behavior: auto; }
+}
+
+/* Links between the homepage and the comparison demo */
+.compare-link {
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 24px;
+  font-size: 1rem;
+  scroll-margin-top: 24px;
+}
+.compare-link span { margin-left: 8px; color: #f1cf93; }
+.compare-link:focus-visible { outline: 3px solid #99601e; outline-offset: 4px; }
+
+/* Shared same-page navigation */
+.lesson-nav a:hover, .lesson-end a:hover {
+  background: var(--coffee-dark);
+  color: white;
+}
+:is(.lesson-nav, .lesson-end) a:focus-visible {
+  outline: 3px solid #99601e;
+  outline-offset: 3px;
+}
+main > section[id], #stages, #shop-preview, #order-step {
+  scroll-margin-top: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

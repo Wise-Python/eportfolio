@@ -45,7 +45,7 @@
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--accent);
+      color: #fff;
     }
     .copy-code-btn {
       background: rgba(200, 161, 101, 0.16);
@@ -68,7 +68,7 @@
       line-height: 1.55;
     }
     .code-block pre code {
-      color: #f5ece1;
+      color: #fff;
       font-size: 0.82rem;
     }
     .js-card {
@@ -189,8 +189,15 @@
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
 
+        <nav class="lesson-nav d-flex flex-wrap gap-2 mb-4" aria-label="JavaScript topics">
+          <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#calculator">Calculator</a>
+          <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#mini-demos">Mini demos</a>
+          <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#code-chunks">Code examples</a>
+          <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#summary">Summary</a>
+        </nav>
+
         <!-- ============ THE WORKING DEMO ============ -->
-        <div class="card shadow-sm mb-4">
+        <div class="card shadow-sm mb-4" id="calculator">
           <div class="card-body">
 
             <h1 class="h4 card-title mb-4">Place an Order</h1>
@@ -227,7 +234,7 @@
         </div>
 
         <!-- ============ INTERACTIVE MINI-DEMOS (from Showcase) ============ -->
-        <div class="row g-3 mb-4">
+        <div id="mini-demos" class="row g-3 mb-4">
           <!-- Dark Roast Preview Toggle -->
           <div class="col-12 col-md-6">
             <div class="js-card shadow-sm" id="jsThemeBox">
@@ -283,7 +290,7 @@
         </div>
 
         <!-- ============ KEY JAVASCRIPT CODE CHUNKS ============ -->
-        <div class="card shadow-sm mb-4">
+        <div class="card shadow-sm mb-4" id="code-chunks">
           <div class="card-body">
             <h2 class="h4 card-title mb-3">Key JavaScript Code Chunks</h2>
             <p class="card-text text-muted small mb-3">
@@ -375,7 +382,7 @@ const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());</cod
         </div>
 
         <!-- ============ EXPLANATION ============ -->
-        <div class="card border-warning">
+        <div class="card border-warning" id="summary">
           <div class="card-body">
             <h2 class="h4 card-title">What This Demonstrates</h2>
 
@@ -438,7 +445,10 @@ const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());</cod
               locally from <code>script.js</code>.
             </p>
 
-            <a href="index.html#demo-guide" class="btn btn-dark mt-2">Back to Home</a>
+            <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+              <a href="index.html#demo-guide" class="btn btn-outline-dark rounded-pill">Back to Home</a>
+              <a href="compare.html" class="btn btn-dark rounded-pill">Next up: Compare technologies →</a>
+            </div>
           </div>
         </div>
 

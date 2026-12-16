@@ -1,4 +1,5 @@
 // The preview has its own document so Bootstrap never restyles the portfolio.
+const comparisonDialog = document.querySelector('#menu-comparison');
 const preview = document.querySelector('#shop-preview');
 const stages = document.querySelectorAll('#comparison button[data-stage]');
 const notes = [
@@ -19,6 +20,12 @@ const layout = `
 let observer;
 preview.addEventListener('load', () => {
   const doc = preview.contentDocument;
+  if (!doc) return;
+  if (comparisonDialog) {
+    doc.addEventListener('keydown', event => {
+      if (event.key === 'Escape') comparisonDialog.close();
+    });
+  }
   observer?.disconnect();
   observer = new ResizeObserver(() => {
     preview.style.height = Math.ceil(doc.body.getBoundingClientRect().height + 8) + 'px';
@@ -50,4 +57,22 @@ function showStage(stage) {
     ${stage >= 2 ? '<output class="d-block fw-bold mt-3">Total £0.00</output>' : ''}</body></html>`;
 }
 stages.forEach(button => button.addEventListener('click', () => showStage(Number(button.dataset.stage))));
-showStage(0);
+if (comparisonDialog) {
+  const opener = document.querySelector('#open-comparison');
+  opener.addEventListener('click', () => {
+    comparisonDialog.showModal();
+    comparisonDialog.scrollTop = 0;
+    if (!preview.hasAttribute('srcdoc')) showStage(0);
+  });
+  comparisonDialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+  comparisonDialog.addEventListener('click', event => {
+    if (event.target !== comparisonDialog) return;
+    const bounds = comparisonDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      comparisonDialog.close();
+    }
+  });
+} else {
+  showStage(0);
+}

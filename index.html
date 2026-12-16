@@ -6,7 +6,6 @@
   <title>Shreejal Gautam | Full Stack ePortfolio</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lab.css">
-  <script defer src="comparison.js"></script>
 </head>
 <body>
 
@@ -20,7 +19,6 @@
         <li><a href="css-demo.html">CSS</a></li>
         <li><a href="js-demo.html">JavaScript</a></li>
         <li><a href="bootstrap-demo.html">Bootstrap</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -62,6 +60,13 @@
       </div>
     </section>
 
+    <nav class="lesson-nav" aria-label="Homepage sections">
+      <a href="#demo-guide">Explore my work</a>
+      <a href="#challenges">Try the five demos</a>
+      <a href="#comparison">Compare technology</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
     <section id="demo-guide" aria-labelledby="guide-title">
       <h2 id="guide-title">Explore My Work</h2>
       <p>
@@ -75,7 +80,6 @@
         cards to see how I used HTML to check email addresses, CSS to fit the menu on smaller
         screens, JavaScript to calculate totals and Bootstrap to display opening hours in a pop-up.
       </p>
-      <p><a href="#comparison">Compare the four versions of my coffee menu ↓</a></p>
       <div class="guide-grid">
         <article class="guide-feature" aria-labelledby="stack-heading">
           <div class="stack-copy">
@@ -135,22 +139,6 @@
           </a>
         </div>
       </div>
-    </section>
-
-    <section class="lab" id="comparison" aria-labelledby="compare-heading">
-      <p class="kicker">One menu · Four stages</p>
-      <h2 id="compare-heading">Build a coffee shop step by step</h2>
-      <p>Pick a stage to see what changes. The drinks and prices stay the same.</p>
-      <div class="actions" role="group" aria-label="Menu stage">
-        <button data-stage="0">1 · HTML</button>
-        <button data-stage="1">2 · CSS</button>
-        <button data-stage="2">3 · JavaScript</button>
-        <button data-stage="3">4 · Bootstrap</button>
-      </div>
-      <p id="stage-note" aria-live="polite"></p>
-      <iframe id="shop-preview" title="Coffee menu preview"></iframe>
-      <small>Switching stages resets the total. Stage 4 loads Bootstrap from the web.</small>
-      <a href="fullstack.html#order-api">See how a server could handle the order →</a>
     </section>
 
     <section id="challenges" aria-labelledby="challenge-title">
@@ -235,6 +223,30 @@
       </details>
     </section>
 
+    <section id="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Compare Technology</h2>
+      <p>Explore the same coffee menu in four stages. See how HTML structures it, CSS styles it, JavaScript calculates your total and Bootstrap adapts the layout to your screen.</p>
+      <button type="button" id="open-comparison" class="btn-coffee compare-link"
+              aria-haspopup="dialog" aria-controls="menu-comparison">Compare the four stages <span aria-hidden="true">↗</span></button>
+      <dialog id="menu-comparison" class="lab" aria-labelledby="comparison-heading">
+        <div class="comparison-bar">
+          <h3 id="comparison-heading">One menu, four stages</h3>
+          <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+        </div>
+        <div class="comparison-body">
+          <div class="actions" role="group" aria-label="Menu stage">
+            <button type="button" data-stage="0">1 · HTML</button>
+            <button type="button" data-stage="1">2 · CSS</button>
+            <button type="button" data-stage="2">3 · JavaScript</button>
+            <button type="button" data-stage="3">4 · Bootstrap</button>
+          </div>
+          <p id="stage-note" aria-live="polite"></p>
+          <iframe id="shop-preview" title="Coffee menu preview"></iframe>
+          <small>Switching stages resets the total. Stage 4 loads Bootstrap from the web.</small>
+        </div>
+      </dialog>
+    </section>
+
     <section id="about" class="about-section">
       <div class="showcase-header">
         <span class="showcase-label">The Person</span>
@@ -261,7 +273,7 @@
           <div class="edu-box">
             <div class="edu-degree">BSc (Hons) Computer System Engineering</div>
             <div class="edu-school">University of Sunderland</div>
-            <div class="edu-year">2025 &ndash; 2028 (Expected)</div>
+            <div class="edu-year">2026 &ndash; 2029 (Expected)</div>
           </div>
         </div>
 
@@ -336,5 +348,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="comparison.js"></script>
 </body>
 </html>
