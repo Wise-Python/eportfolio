@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shreejal Gautam | Full Stack ePortfolio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="comparison.js"></script>
 </head>
 <body>
 
@@ -73,6 +75,7 @@
         cards to see how I used HTML to check email addresses, CSS to fit the menu on smaller
         screens, JavaScript to calculate totals and Bootstrap to display opening hours in a pop-up.
       </p>
+      <p><a href="#comparison">Compare the four versions of my coffee menu ↓</a></p>
       <div class="guide-grid">
         <article class="guide-feature" aria-labelledby="stack-heading">
           <div class="stack-copy">
@@ -132,6 +135,22 @@
           </a>
         </div>
       </div>
+    </section>
+
+    <section class="lab" id="comparison" aria-labelledby="compare-heading">
+      <p class="kicker">One menu · Four stages</p>
+      <h2 id="compare-heading">Build a coffee shop step by step</h2>
+      <p>Pick a stage to see what changes. The drinks and prices stay the same.</p>
+      <div class="actions" role="group" aria-label="Menu stage">
+        <button data-stage="0">1 · HTML</button>
+        <button data-stage="1">2 · CSS</button>
+        <button data-stage="2">3 · JavaScript</button>
+        <button data-stage="3">4 · Bootstrap</button>
+      </div>
+      <p id="stage-note" aria-live="polite"></p>
+      <iframe id="shop-preview" title="Coffee menu preview"></iframe>
+      <small>Switching stages resets the total. Stage 4 loads Bootstrap from the web.</small>
+      <a href="fullstack.html#order-api">See how a server could handle the order →</a>
     </section>
 
     <section id="challenges" aria-labelledby="challenge-title">

@@ -1,0 +1,22 @@
+.lab { --ink: var(--coffee-dark); }
+.lab .kicker { color: var(--coffee-medium); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
+.lab .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+.lab button, .lab input, .lab select { font:inherit; border:1px solid var(--border); border-radius:9px; padding:9px 13px; background:white; color:var(--ink); }
+.lab button { cursor:pointer; font-weight:600; }
+.lab button:hover { border-color:var(--coffee-medium); background:var(--cream); }
+.lab button[aria-pressed=true], .lab button.primary { background:var(--ink); color:white; }
+.lab button.primary:hover { background:var(--coffee-medium); }
+#comparison button { flex:1 1 135px; }
+#stage-note { padding:10px 14px; border-left:4px solid var(--accent); background:var(--cream); }
+#shop-preview { display:block; width:100%; border:0; }
+.lab small { display:block; margin-top:12px; color:var(--coffee-medium); }
+.lab label { display:grid; font-weight:600; gap:4px; }
+.lab input { width:6em; }
+.exchange { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.exchange pre { background:#30211e; color:#fff7e8; margin:0; border-radius:12px; padding:16px; font: .91rem/1.5 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.exchange strong { display:block; color:#f2cf91; margin-bottom:8px; }
+#records { background:var(--cream); border-radius:10px; padding:12px 16px; }
+#records h3 { margin:0; font-size:1rem; }
+#records p { margin:4px 0; }
+#records ul { padding-left:20px; margin:0; }
+@media(max-width:640px){.exchange{grid-template-columns:1fr}.lab{padding:16px}.lab .actions label{width:100%}}

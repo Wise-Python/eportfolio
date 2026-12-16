@@ -62,7 +62,7 @@
             <p class="card-text text-muted">Single shot, rich and strong.</p>
             <span class="badge bg-success mb-3">&pound;2.50</span>
             <br>
-            <button type="button" class="btn btn-dark">Add to Order (demo)</button>
+            <button type="button" class="btn btn-dark">Add to Order</button>
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@
             <p class="card-text text-muted">Espresso with steamed milk.</p>
             <span class="badge bg-success mb-3">&pound;3.20</span>
             <br>
-            <button type="button" class="btn btn-dark">Add to Order (demo)</button>
+            <button type="button" class="btn btn-dark">Add to Order</button>
           </div>
         </div>
       </div>
@@ -86,11 +86,37 @@
             <p class="card-text text-muted">Butter croissant, baked fresh.</p>
             <span class="badge bg-success mb-3">&pound;2.00</span>
             <br>
-            <button type="button" class="btn btn-dark">Add to Order (demo)</button>
+            <button type="button" class="btn btn-dark">Add to Order</button>
           </div>
         </div>
       </div>
 
+    </div>
+
+    <div class="text-center mt-4">
+      <button class="btn btn-dark" data-bs-toggle="offcanvas" data-bs-target="#basket" aria-controls="basket">
+        View basket <span class="badge text-bg-light" id="count">0</span>
+      </button>
+    </div>
+    <aside class="offcanvas offcanvas-end" tabindex="-1" id="basket" aria-labelledby="basket-title">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title h4" id="basket-title">Your basket</h2>
+        <button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close basket"></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="empty-cart">Your basket is empty.</p>
+        <ul class="list-group" id="items"></ul>
+        <p class="fw-bold fs-5 my-3" id="sum" aria-live="polite">Total £0.00</p>
+        <button class="btn btn-outline-dark" id="clear-cart" disabled>Clear basket</button>
+        <p class="small text-muted mt-3">Practice order only. Refreshing clears the basket.</p>
+      </div>
+    </aside>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" role="status" aria-live="polite">
+      <div id="added" class="toast text-bg-dark" data-bs-delay="2600">
+        <div class="d-flex"><div class="toast-body"></div>
+          <button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Dismiss"></button>
+        </div>
+      </div>
     </div>
 
     <!-- ============ ALERT COMPONENT ============ -->
@@ -104,6 +130,21 @@
               data-bs-target="#offerModal">
         View Opening Hours
       </button>
+    </div>
+
+    <div class="accordion" id="questions">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#discount" aria-expanded="false" aria-controls="discount">How does the student offer work?</button></h2>
+        <div id="discount" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">Show a valid student ID at the counter for 10% off. The practice basket displays full prices.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#saving" aria-expanded="false" aria-controls="saving">Does the basket save my order?</button></h2>
+        <div id="saving" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">The basket lasts until you refresh. Try the <a href="fullstack.html#order-api">order simulator</a> to see how a server could store it.</div>
+        </div>
+      </div>
     </div>
 
     <!-- ============ MODAL COMPONENT ============ -->
@@ -167,7 +208,7 @@
         &lt;h5 class="card-title"&gt;Espresso&lt;/h5&gt;
         &lt;p class="card-text text-muted"&gt;Single shot, rich and strong.&lt;/p&gt;
         &lt;span class="badge bg-success mb-3"&gt;&amp;pound;2.50&lt;/span&gt;&lt;br&gt;
-        &lt;button type="button" class="btn btn-dark"&gt;Add to Order (demo)&lt;/button&gt;
+        &lt;button type="button" class="btn btn-dark"&gt;Add to Order&lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -250,10 +291,9 @@
 
         <h3 class="h6 mt-3">Separation of concerns &amp; CDN note</h3>
         <p class="card-text">
-          The <strong>Add to Order (demo)</strong> buttons are intentionally static in this
-          section because this page demonstrates Bootstrap&rsquo;s UI components without
-          custom JavaScript; the working interactive order calculator is in the
-          <a href="js-demo.html">JavaScript section</a>. Bootstrap 5 CSS and JS are loaded
+          Each Add to Order button updates a temporary basket. My script counts items and totals their prices in pence.
+          Bootstrap displays a toast, opens the offcanvas basket and expands the questions below the menu.
+          Try the <a href="js-demo.html">JavaScript calculator</a> to enter a quantity directly. Bootstrap 5 CSS and JS are loaded
           from the official jsDelivr CDN, so an internet connection is required to see
           Bootstrap&rsquo;s styling.
         </p>
@@ -270,5 +310,6 @@
 
   <!-- Bootstrap JS bundle: required for the navbar toggle and modal -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="basket.js"></script>
 </body>
 </html>

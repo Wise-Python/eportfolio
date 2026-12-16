@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What is Full Stack Development?</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="order-api.js"></script>
 </head>
 <body>
 
@@ -78,7 +80,8 @@
       <h2>The request–response cycle</h2>
       <p>The browser sends an HTTP request to the server. If the server needs stored information, it queries the database and uses the result to build a response. In this example, the response contains JSON.</p>
       <figure class="cycle">
-        <img src="request-response.png" width="1050" height="155" alt="The browser sends an HTTP request to the server, which queries the database. Data returns to the server, which sends a JSON response to the browser.">
+        <a href="request-cycle.svg" aria-label="Open my coffee order diagram"><img src="request-cycle.svg" width="820" height="248" alt="The browser posts an order to the API. The API checks the price and inserts a row. The database returns an ID and the API responds with 201 and JSON."></a>
+        <figcaption>Follow steps 1 to 4 for a successful order. If validation fails, the API responds before writing a row.</figcaption>
       </figure>
 
       <div class="info-box" role="region" aria-labelledby="order-flow-title">
@@ -97,6 +100,26 @@
         <li>JavaScript reads that response and updates the <strong>DOM</strong> to show
             the new total, without reloading the page.</li>
       </ol>
+    </section>
+
+    <section id="order-api" class="lab" aria-labelledby="api-title">
+      <p class="kicker">API simulator · Browser only</p>
+      <h2 id="api-title">Follow a coffee order</h2>
+      <p>Send two espressos, then try 0. The simulated server looks up the price in pence and rejects invalid quantities. No data leaves this page. Refreshing clears the rows.</p>
+      <form id="api-form" class="actions">
+        <label>Product<select name="product"><option value="espresso">Espresso · £2.50</option><option value="latte">Latte · £3.20</option><option value="croissant">Croissant · £2.00</option></select></label>
+        <label>Quantity<input name="quantity" type="number" step="any" required value="2"></label>
+        <button class="primary" type="submit">Send order</button>
+        <button type="reset">Reset</button>
+      </form>
+      <div class="exchange">
+        <pre><strong>POST /orders</strong><span id="payload">Choose a product and send the order.</span></pre>
+        <pre aria-live="polite"><strong id="status">Response</strong><span id="reply">Waiting for a request.</span></pre>
+      </div>
+      <div id="records">
+        <h3>Simulated database</h3>
+        <p id="empty">No orders yet.</p><ul id="rows"></ul>
+      </div>
     </section>
 
     <section class="explain">
