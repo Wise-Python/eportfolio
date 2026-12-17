@@ -1,8 +1,11 @@
 /* Portfolio navigation and shared café theme */
 :root {
   --ink:#3e2723;
-  --line:#3e272339;
-  --bs-body-color:black;
+  --cream:#f5f2ea;
+  --text:#10151a;
+  --line:#dfd7c8;
+  --border:var(--line);
+  --bs-body-color:var(--text);
   --bs-secondary-color:var(--ink);
   --bs-border-color:var(--line);
   --bs-code-color:var(--ink);
@@ -12,7 +15,7 @@
   scroll-padding-top:86px;
   accent-color:var(--ink);
 }
-body {color:black;background:white;font-family:"Segoe UI",Arial,sans-serif}
+body {color:var(--text);background:var(--cream);font-family:"Segoe UI",Arial,sans-serif}
 body > main:not(.container) {max-width:1020px}
 header.mast {display:block;background:var(--ink);color:white;padding:0}
 .mast-inner {max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:12px;flex-wrap:wrap}
@@ -23,10 +26,11 @@ header.mast {display:block;background:var(--ink);color:white;padding:0}
 #chapters {display:flex;gap:4px;flex-wrap:wrap}
 #chapters a {padding:7px 11px;border-radius:22px}
 #chapters a:is([aria-current],:hover,:focus-visible) {background:white;color:var(--ink)}
+#chapters a[aria-current] {background:var(--cream)}
 .crumb {font-size:.95rem;margin:0 0 20px}
 .crumb a {color:inherit;text-underline-offset:4px}
-nav.lesson-nav {position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;background:white;border-block:1px solid var(--line);padding:10px 0;margin:18px 0 26px}
-nav.lesson-nav a {font:600 .94rem/1.35 "Segoe UI",Arial,sans-serif;padding:9px 13px;border:0;color:var(--ink);background:white;border-radius:24px;text-decoration:none}
+nav.lesson-nav {position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;background:var(--cream);border-block:1px solid var(--line);padding:10px 0;margin:18px 0 26px}
+nav.lesson-nav a {font:600 .94rem/1.35 "Segoe UI",Arial,sans-serif;padding:9px 13px;border:0;color:var(--ink);background:transparent;border-radius:24px;text-decoration:none}
 nav.lesson-nav a:is(:hover,:focus-visible),body:has(:target) nav.lesson-nav a[aria-current] {background:var(--ink);color:white}
 .photo-box {background:white;padding:0}
 .chapter {display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:5%;margin:20px 0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:20px;box-shadow:none}
@@ -49,7 +53,8 @@ nav.lesson-nav a:is(:hover,:focus-visible),body:has(:target) nav.lesson-nav a[ar
 .box-content {background:var(--ink);color:white}
 mark, #tag-preview mark {background:var(--ink);color:white}
 #challenges .quest-pick,.quest-score progress {border:1px solid currentColor}
-body.bg-light,.bg-light,.text-bg-light,.accordion-button,.accordion-button:not(.collapsed),.form-control,.form-select,.alert-info {background-color:white!important;color:var(--ink)!important;border-color:var(--ink)}
+body.bg-light {background-color:var(--cream)!important;color:var(--text)!important}
+.bg-light,.text-bg-light,.accordion-button,.accordion-button:not(.collapsed),.form-control,.form-select,.alert-info {background-color:white!important;color:var(--ink)!important;border-color:var(--ink)}
 .bg-dark,.bg-success,.bg-secondary,.text-bg-dark,.btn-dark,.btn-secondary,.btn-outline-secondary:hover,.btn-outline-dark:hover,.alert-info strong {background:var(--ink)!important;color:white!important;border-color:var(--ink)!important}
 .text-danger,.text-muted,.btn-outline-dark,.btn-outline-secondary {color:var(--ink)!important;border-color:var(--ink)!important}
 .border-warning {border-color:var(--ink)!important}
@@ -85,12 +90,12 @@ body.bg-light,.bg-light,.text-bg-light,.accordion-button,.accordion-button:not(.
 nav.lesson-nav a[aria-current="location"] {background:var(--ink)!important;color:white!important}
 nav.lesson-nav a.btn:hover {background:var(--ink)!important;color:white!important}
 
-/* Reading text on white surfaces */
+/* Reading text on light surfaces */
 .hero-bio, .hero-role, #demo-guide > p, .chapter:not(.guide-feature) p,
 #challenges > p, .quest-body p, .a-card p, .lab > p:not(.kicker),
 #contactForm, .box-controls, .card-body .card-text.text-muted,
 #calculator .card-body, .js-card:not(.dark-roast) p,
-.html-guide tbody td {color:black!important}
+.html-guide tbody td {color:var(--text)!important}
 .chapter:not(.guide-feature) {background:white;color:var(--ink)}
 
 /* Condensed topic headings */

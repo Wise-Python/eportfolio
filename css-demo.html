@@ -35,14 +35,11 @@
         In the <a href="html-demo.html#menu">HTML demo</a>, I used a table to connect
         drinks with prices. Here I use <code>style.css</code> to arrange the café menu
         as responsive cards.
-        The five things demonstrated below are: <strong>selectors</strong>,
-        the <strong>box model</strong>, <strong>flexbox</strong>,
-        <strong>colours and typography</strong>, and a
-        <strong>responsive media query</strong>.
+        The shared <code>portfolio.css</code> file styles the header and topic links.
       </p>
       <p>
-        Try resizing your browser window narrower than 600 pixels to see the
-        responsive behaviour.
+        Try resizing the window from 601 px to 600 px. Watch the
+        <a href="#menu">menu cards</a> switch from wrapping across rows to a single column.
       </p>
     </section>
 
@@ -116,7 +113,7 @@
         <code>display: flex</code> and <code>flex-wrap: wrap</code>, the cards
         lay out in a row and move onto a new line when there is not enough
         width. <code>justify-content: center</code> centres the group and
-        <code>gap</code> adds even space between the cards without margins.
+        <code>gap</code> adds 10 px between cards in addition to their margins.
       </p>
 
       <div id="menu" class="menu-container">
@@ -167,9 +164,8 @@
           applies to one unique element.
         </li>
         <li>
-          <strong>Descendant selector</strong> : 
-          <code>nav ul li a { ... }</code>: targets links inside the navigation
-          list only, without affecting other links on the page.
+          <strong>Descendant selector</strong> <code>#chapters a</code> targets
+          links inside the main navigation. It leaves the CSS topic links below the introduction unchanged.
         </li>
         <li>
           <strong>Pseudo-class</strong> : <code>.card:hover</code> and
@@ -187,17 +183,26 @@
     <section id="responsive">
       <h2>4. Responsive Design</h2>
       <p>
-        The stylesheet ends with a media query:
+        The café menu uses a <strong>desktop-first</strong> layout. By default, Flexbox
+        arranges the cards in a row and lets them wrap when space runs out.
+        The rule <code>@media (max-width: 600px)</code> applies at 600 px and below.
+        It changes the direction to <code>column</code> and gives each card the full
+        width of the menu.
       </p>
+      <p>Other parts of the page change at different widths. Narrow the window to see each change.</p>
+      <ul>
+        <li>At <strong>900 px or less</strong>, <code>navigation.js</code> shows the
+          <strong>Topics</strong> button. Open it to see the links in two columns,
+          arranged by <code>portfolio.css</code>.</li>
+        <li>At <strong>700 px or less</strong>, the <a href="#box-model">box model</a>
+          switches to a single grid column. The sliders move below the preview.</li>
+        <li>At <strong>600 px or less</strong>, the <a href="#menu">menu cards</a>
+          stack vertically. The header already uses the Topics button.</li>
+      </ul>
       <p>
-        <code>@media (max-width: 600px) { ... }</code>
-      </p>
-      <p>
-        Everything inside that block only applies when the viewport is 600
-        pixels wide or less, i.e. on a phone. In that range the
-        header switches from a row to a column, the navigation links centre
-        themselves, and each card becomes full width. This is a mobile-first
-        approach to making one page usable on every screen size.
+        Compare this with the <a href="bootstrap-demo.html#menu">Bootstrap menu</a>.
+        Its mobile-first grid starts with one card per row and displays three
+        side by side from 768 px.
       </p>
     </section>
 
@@ -245,14 +250,18 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+  padding: 10px 0;
 }
 
 .card {
+  background: #ffffff;
   border: 2px solid var(--coffee-medium);
   border-radius: 10px;
   padding: 18px;
   margin: 12px;
   width: 210px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(62, 39, 35, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -264,15 +273,14 @@
 
         <div class="code-block">
           <div class="code-block-header">
-            <span class="code-lang">style.css : Responsive Media Query</span>
+            <span class="code-lang">style.css : Responsive Media Queries</span>
             <button type="button" class="copy-code-btn">Copy</button>
           </div>
-          <pre><code>@media (max-width: 600px) {
-  header {
-    flex-direction: column;
-    text-align: center;
-  }
+          <pre><code>@media (max-width: 700px) {
+  .box-lab { grid-template-columns: minmax(0, 1fr); }
+}
 
+@media (max-width: 600px) {
   .card {
     box-sizing: border-box;
     width: 100%;
@@ -313,7 +321,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2025 Shreejal Gautam | CET138 Assignment 1</p>
+    <p>&copy; 2026 Shreejal Gautam | CET138 Assignment 1</p>
   </footer>
 
   <script src="script.js"></script>
