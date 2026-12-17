@@ -107,7 +107,7 @@
       darkRoast = !darkRoast;
       themeBox.classList.toggle('dark-roast', darkRoast);
       themeBtn.className = darkRoast ? 'btn-coffee-accent' : 'btn-coffee';
-      themeBtn.textContent = darkRoast ? 'Switch to Cream Light' : 'Switch to Dark Roast';
+      themeBtn.textContent = darkRoast ? 'Switch to Light Mode' : 'Switch to Dark Roast';
     });
   }
 
@@ -149,15 +149,15 @@
       if (!value) {
         emailMsg.className = 'js-msg js-msg-error';
         emailMsg.textContent = 'Please enter an email address first.';
-        emailInput.style.borderColor = '#a93226';
+        emailInput.style.borderColor = '#3e2723';
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         emailMsg.className = 'js-msg js-msg-error';
         emailMsg.textContent = 'That does not look like a valid email address.';
-        emailInput.style.borderColor = '#a93226';
+        emailInput.style.borderColor = '#3e2723';
       } else {
         emailMsg.className = 'js-msg js-msg-ok';
         emailMsg.textContent = 'Valid email address. Ready to subscribe!';
-        emailInput.style.borderColor = '#2e7d32';
+        emailInput.style.borderColor = '#3e2723';
       }
     });
   }

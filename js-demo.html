@@ -9,15 +9,15 @@
   <style>
     :root {
       --coffee-dark:   #3e2723;
-      --coffee-medium: #6d4c41;
-      --cream:         #f5f0e8;
-      --accent:        #c8a165;
-      --text:          #2b2b2b;
-      --border:        #d8cfc0;
+      --coffee-medium: #3e2723;
+      --paper:         #ffffff;
+      --accent:        #3e2723;
+      --text:          #3e2723;
+      --border:        #3e272336;
     }
     body {
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background-color: var(--cream) !important;
+      background-color: var(--paper) !important;
       color: var(--text);
     }
     h1, h2, h3 { color: var(--coffee-dark); }
@@ -26,8 +26,8 @@
     .border-warning { border-color: var(--accent) !important; }
     .card { border-color: var(--border); }
     .code-block {
-      background: #231613;
-      border: 1px solid #4a3129;
+      background: #3e2723;
+      border: 1px solid #3e2723;
       border-radius: 8px;
       overflow: hidden;
       margin-bottom: 14px;
@@ -37,20 +37,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #33201b;
-      border-bottom: 1px solid #4a3129;
+      background: #3e2723;
+      border-bottom: 1px solid #3e2723;
       padding: 8px 14px;
     }
     .code-lang {
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #fff;
+      color: #ffffff;
     }
     .copy-code-btn {
-      background: rgba(200, 161, 101, 0.16);
-      color: #f5ece1;
-      border: 1px solid rgba(200, 161, 101, 0.4);
+      background: rgba(62, 39, 35, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(62, 39, 35, 0.4);
       border-radius: 5px;
       padding: 2px 10px;
       font-size: 0.72rem;
@@ -68,11 +68,11 @@
       line-height: 1.55;
     }
     .code-block pre code {
-      color: #fff;
+      color: #ffffff;
       font-size: 0.82rem;
     }
     .js-card {
-      background: #fff;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 18px 20px;
@@ -89,12 +89,12 @@
     }
     .js-card.dark-roast {
       background: var(--coffee-dark);
-      color: #f5f0e8;
+      color: #ffffff;
       border-color: var(--coffee-medium);
     }
     .js-card.dark-roast h3 { color: var(--accent); }
-    .js-card.dark-roast p { color: #efe8dc; }
-    .js-card.dark-roast code { background: rgba(255, 255, 255, 0.14); color: #f5ece1; padding: 1px 5px; border-radius: 4px; }
+    .js-card.dark-roast p { color: #ffffff; }
+    .js-card.dark-roast code { background: rgba(255, 255, 255, 0.14); color: #ffffff; padding: 1px 5px; border-radius: 4px; }
     .js-row {
       display: flex;
       flex-wrap: wrap;
@@ -104,7 +104,7 @@
     .btn-coffee {
       display: inline-block;
       background: var(--coffee-dark);
-      color: #fff;
+      color: #ffffff;
       border: 1px solid var(--coffee-dark);
       border-radius: 6px;
       padding: 7px 14px;
@@ -116,7 +116,7 @@
     .btn-coffee:hover { background: var(--coffee-medium); border-color: var(--coffee-medium); }
     .btn-coffee-outline {
       display: inline-block;
-      background: #fff;
+      background: #ffffff;
       color: var(--coffee-dark);
       border: 1px solid var(--coffee-medium);
       border-radius: 6px;
@@ -126,7 +126,7 @@
       cursor: pointer;
       transition: background-color 0.2s;
     }
-    .btn-coffee-outline:hover { background: var(--cream); }
+    .btn-coffee-outline:hover { background: var(--paper); }
     .btn-coffee-accent {
       display: inline-block;
       background: var(--accent);
@@ -149,7 +149,7 @@
       display: none;
       margin-top: 12px;
       padding: 10px 12px;
-      background: var(--cream);
+      background: var(--paper);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 6px;
@@ -160,7 +160,7 @@
       padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: #fff;
+      background: #ffffff;
       color: var(--text);
       font-size: 0.9rem;
     }
@@ -171,24 +171,38 @@
       font-weight: 600;
       min-height: 1.2em;
     }
-    .js-msg-error { color: #a93226; }
-    .js-msg-ok    { color: #2e7d32; }
+    .js-msg-error { color: #3e2723; }
+    .js-msg-ok    { color: #3e2723; }
   </style>
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
 </head>
 <body class="bg-light">
 
-  <nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-      <span class="navbar-brand">Order Calculator</span>
-      <a class="btn btn-outline-light btn-sm" href="index.html#demo-guide">Back to Home</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="signature" href="index.html">Shreejal Gautam</a>
+      <button type="button" aria-expanded="false" aria-controls="chapters" hidden>Topics ☰</button>
+      <nav id="chapters" aria-label="Portfolio">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html-demo.html">HTML</a>
+        <a href="css-demo.html">CSS</a>
+        <a href="bootstrap-demo.html">Bootstrap</a>
+        <a href="js-demo.html" aria-current="page">JavaScript</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main class="container my-5">
+    <div class="crumb"><a href="index.html#demo-guide">Explore My Work</a> / JavaScript</div>
 
     <div class="row justify-content-center">
       <div class="col-12 col-lg-8">
 
+        <h1>JavaScript</h1>
+        <p>Build an order and check the running total. Refresh the page to start again.</p>
         <nav class="lesson-nav d-flex flex-wrap gap-2 mb-4" aria-label="JavaScript topics">
           <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#calculator">Calculator</a>
           <a class="btn-coffee-outline rounded-pill text-decoration-none" href="#mini-demos">Mini demos</a>
@@ -200,7 +214,7 @@
         <div class="card shadow-sm mb-4" id="calculator">
           <div class="card-body">
 
-            <h1 class="h4 card-title mb-4">Place an Order</h1>
+            <h2 class="h4 card-title mb-4">Place an Order</h2>
 
             <div class="mb-3">
               <label for="drink" class="form-label">Choose an item:</label>
@@ -360,7 +374,7 @@ clearBtn.addEventListener('click', function () {
 themeBtn.addEventListener('click', function () {
   darkRoast = !darkRoast;
   themeBox.classList.toggle('dark-roast', darkRoast);
-  themeBtn.textContent = darkRoast ? 'Switch to Cream Light' : 'Switch to Dark Roast';
+  themeBtn.textContent = darkRoast ? 'Switch to Light Mode' : 'Switch to Dark Roast';
 });
 
 // Coffee cup counter
@@ -446,7 +460,7 @@ const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());</cod
             </p>
 
             <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
-              <a href="index.html#demo-guide" class="btn btn-outline-dark rounded-pill">Back to Home</a>
+              <a href="bootstrap-demo.html" class="btn btn-outline-dark rounded-pill">← Previous: Bootstrap</a>
               <a href="compare.html" class="btn btn-dark rounded-pill">Next up: Compare technologies →</a>
             </div>
           </div>

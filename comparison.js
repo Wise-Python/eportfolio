@@ -12,10 +12,10 @@ const drinks = [['Espresso', 250], ['Latte', 320], ['Croissant', 200]];
 const money = pence => '£' + (pence / 100).toFixed(2);
 const layout = `
   main { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-  article { background: #fff9ef; padding: 16px; border: 1px solid #dbc6a9; border-radius: 12px; }
+  article { background: #ffffff; padding: 16px; border: 1px solid #ffffff; border-radius: 12px; }
   h3 { color: #3e2723; margin: 0 0 8px; }
   button { background: #3e2723; color: white; border-radius: 20px; padding: 9px 18px; border: 0; cursor: pointer; font: inherit; }
-  button:hover { background: #6d4c41; }
+  button:hover { background: #3e2723; }
   output { display: block; margin: 12px 0; font-weight: bold; }`;
 let observer;
 preview.addEventListener('load', () => {
@@ -52,7 +52,7 @@ function showStage(stage) {
       ${stage >= 2 ? `<button class="btn btn-dark" aria-label="Add ${name}">Add</button>` : ''}
     </div></div></article>`).join('');
   preview.srcdoc = `<!doctype html><html lang="en"><head><title>Coffee menu</title>${sheet}
-    <style>body{margin:0;padding:6px;font-family:"Segoe UI",Arial,sans-serif}main.row{margin-top:0}</style>
+    <style>body{color:#3e2723;margin:0;padding:6px;font-family:"Segoe UI",Arial,sans-serif}main.row{margin-top:0}.card,article{border-color:#3e2723}.btn,.btn:hover{background:#3e2723;color:white;border-color:#3e2723}</style>
     </head><body class="container-fluid"><main class="row g-2">${cards}</main>
     ${stage >= 2 ? '<output class="d-block fw-bold mt-3">Total £0.00</output>' : ''}</body></html>`;
 }

@@ -2,22 +2,22 @@
 <title id="title">How a coffee order travels</title>
 <desc id="desc">The browser posts an order. The API checks the price and writes to the database. The database returns an ID and the API responds with JSON.</desc>
 <defs>
- <marker id="head" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path fill="#805431" d="M0 0L10 5 0 10Z"/></marker>
+ <marker id="head" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path fill="#3e2723" d="M0 0L10 5 0 10Z"/></marker>
 </defs>
-<rect width="820" height="248" rx="18" fill="#f7f1e7"/>
+<rect width="820" height="248" rx="18" fill="#ffffff"/>
 <g fill="#3e2723">
  <rect x="16" y="39" width="152" height="170" rx="18"/>
  <rect x="334" y="39" width="152" height="170" rx="18"/>
  <rect x="652" y="39" width="152" height="170" rx="18"/>
 </g>
-<g fill="none" stroke="#f1cf93" stroke-width="3" stroke-linejoin="round">
+<g fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
  <rect x="64" y="70" width="56" height="43" rx="5"/><path d="M64 82H120M71 76h4m4 0h4M92 113v8m-15 0h30"/>
  <rect x="382" y="69" width="56" height="21" rx="5"/><rect x="382" y="98" width="56" height="21" rx="5"/><path d="M389 80h5m6 0h5m-16 29h5m6 0h5"/>
  <ellipse cx="728" cy="76" rx="25" ry="9"/><path d="M703 76v36a25 9 0 0 0 50 0V76m-50 18a25 9 0 0 0 50 0"/>
 </g>
-<g stroke="#805431" stroke-width="2.5" marker-end="url(#head)"><path d="M178 94h146"/><path d="M496 94h146"/><path d="M324 150H178"/><path d="M642 150H496"/></g>
+<g stroke="#3e2723" stroke-width="2.5" marker-end="url(#head)"><path d="M178 94h146"/><path d="M496 94h146"/><path d="M324 150H178"/><path d="M642 150H496"/></g>
 <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
  <g fill="white" font-size="21" font-weight="bold"><text x="92" y="154">Browser</text><text x="410" y="154">Order API</text><text x="728" y="154">Database</text></g>
- <g fill="#f1cf93" font-size="15"><text x="92" y="181">Choose drinks</text><text x="410" y="181">Check price</text><text x="728" y="181">Store order</text></g>
- <g fill="#533527" font-size="16" font-weight="bold"><text x="251" y="80">1 · POST /orders</text><text x="569" y="80">2 · Insert row</text><text x="569" y="177">3 · Order ID</text><text x="251" y="177">4 · 201 + JSON</text></g>
+ <g fill="#ffffff" font-size="15"><text x="92" y="181">Choose drinks</text><text x="410" y="181">Check price</text><text x="728" y="181">Store order</text></g>
+ <g fill="#3e2723" font-size="16" font-weight="bold"><text x="251" y="80">1 · POST /orders</text><text x="569" y="80">2 · Insert row</text><text x="569" y="177">3 · Order ID</text><text x="251" y="177">4 · 201 + JSON</text></g>
 </g></svg>

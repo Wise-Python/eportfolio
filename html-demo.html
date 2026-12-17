@@ -6,23 +6,28 @@
   <title>HTML | Shreejal Gautam</title>
   <link rel="stylesheet" href="style.css">
   <script src="html-demo.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
 </head>
 <body class="html-guide">
-  <header>
-    <a class="brand-title" href="index.html">Shreejal Gautam</a>
-    <nav aria-label="Portfolio">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="fullstack.html">Full Stack</a></li>
-        <li><a href="html-demo.html" aria-current="page">HTML</a></li>
-        <li><a href="css-demo.html">CSS</a></li>
-        <li><a href="js-demo.html">JavaScript</a></li>
-        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
-      </ul>
-    </nav>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="signature" href="index.html">Shreejal Gautam</a>
+      <button type="button" aria-expanded="false" aria-controls="chapters" hidden>Topics ☰</button>
+      <nav id="chapters" aria-label="Portfolio">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html-demo.html" aria-current="page">HTML</a>
+        <a href="css-demo.html">CSS</a>
+        <a href="bootstrap-demo.html">Bootstrap</a>
+        <a href="js-demo.html">JavaScript</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <div class="crumb"><a href="index.html#demo-guide">Explore My Work</a> / HTML</div>
     <section class="html-intro" id="about">
       <div>
         <span class="lesson-label">CET138 / Web development</span>
@@ -196,7 +201,7 @@
       <h3>What I learned</h3>
       <p>I used HTML for the checks and JavaScript for the success message. In a real café order system, I would check the submitted information again on the server because a request can bypass the browser’s checks.</p>
     </section>
-    <div class="lesson-end"><a href="index.html#demo-guide">← Back to my work</a><a href="css-demo.html">Next up: CSS →</a></div>
+    <div class="lesson-end"><a href="fullstack.html">← Previous: Full Stack</a><a href="css-demo.html">Next up: CSS →</a></div>
   </main>
   <footer><p>&copy; 2025 Shreejal Gautam | CET138 Assignment 1</p></footer>
 </body>

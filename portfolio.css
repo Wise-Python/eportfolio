@@ -1,0 +1,105 @@
+/* Portfolio navigation and shared café theme */
+:root {
+  --ink:#3e2723;
+  --line:#3e272339;
+  --bs-body-color:black;
+  --bs-secondary-color:var(--ink);
+  --bs-border-color:var(--line);
+  --bs-code-color:var(--ink);
+  --bs-link-color-rgb:62,39,35;
+  --bs-link-hover-color-rgb:62,39,35;
+  --bs-box-shadow-sm:0 2px 5px #3e272310;
+  scroll-padding-top:86px;
+  accent-color:var(--ink);
+}
+body {color:black;background:white;font-family:"Segoe UI",Arial,sans-serif}
+body > main:not(.container) {max-width:1020px}
+header.mast {display:block;background:var(--ink);color:white;padding:0}
+.mast-inner {max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:12px;flex-wrap:wrap}
+.mast a,.mast button {font-size:19px;line-height:1.2;color:white;text-decoration:none}
+.mast .signature {font-size:26px}
+.mast button {padding:6px 14px;background:none;border:1px solid white;border-radius:20px}
+.mast [hidden] {display:none}
+#chapters {display:flex;gap:4px;flex-wrap:wrap}
+#chapters a {padding:7px 11px;border-radius:22px}
+#chapters a:is([aria-current],:hover,:focus-visible) {background:white;color:var(--ink)}
+.crumb {font-size:.95rem;margin:0 0 20px}
+.crumb a {color:inherit;text-underline-offset:4px}
+nav.lesson-nav {position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;background:white;border-block:1px solid var(--line);padding:10px 0;margin:18px 0 26px}
+nav.lesson-nav a {font:600 .94rem/1.35 "Segoe UI",Arial,sans-serif;padding:9px 13px;border:0;color:var(--ink);background:white;border-radius:24px;text-decoration:none}
+nav.lesson-nav a:is(:hover,:focus-visible),body:has(:target) nav.lesson-nav a[aria-current] {background:var(--ink);color:white}
+.photo-box {background:white;padding:0}
+.chapter {display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:5%;margin:20px 0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:20px;box-shadow:none}
+.chapter h3 {margin:0;line-height:1.25}
+.chapter h3 a {display:inline-flex;align-items:center;gap:14px;font-size:clamp(1.65rem,3vw,2.15rem);font-weight:bold;letter-spacing:-.04em}
+.chapter h3 span {font-size:14px;border:1px solid currentColor;letter-spacing:0;padding:7px;border-radius:50%}
+.chapter a {color:inherit;text-decoration:none}
+.chapter p {margin:14px 0 20px;line-height:1.55}
+.chapter .jumps {display:flex;flex-wrap:wrap;gap:8px}
+.jumps a {font-size:.87rem;padding:6px 12px;font-weight:600;border-radius:30px;border:1px solid currentColor}
+.chapter:not(.guide-feature) .jumps a:is(:hover,:focus-visible) {background:var(--ink);color:white}
+.guide-feature .jumps a:is(:hover,:focus-visible) {background:white;color:var(--ink)}
+.chapter:focus-within,.chapter:hover {border-color:var(--ink)}
+.chapter h3 a:hover {text-decoration:underline;text-underline-offset:5px}
+.snapshot {display:block;border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 6px 15px #3e272310}
+.snapshot img {display:block;width:100%;max-height:222px;object-fit:contain}
+.trace-controls button {background:white;color:var(--ink);border:1px solid white}
+.trace-controls .trace-next {border-color:white}
+.box-model-demo {background:white}
+.box-content {background:var(--ink);color:white}
+mark, #tag-preview mark {background:var(--ink);color:white}
+#challenges .quest-pick,.quest-score progress {border:1px solid currentColor}
+body.bg-light,.bg-light,.text-bg-light,.accordion-button,.accordion-button:not(.collapsed),.form-control,.form-select,.alert-info {background-color:white!important;color:var(--ink)!important;border-color:var(--ink)}
+.bg-dark,.bg-success,.bg-secondary,.text-bg-dark,.btn-dark,.btn-secondary,.btn-outline-secondary:hover,.btn-outline-dark:hover,.alert-info strong {background:var(--ink)!important;color:white!important;border-color:var(--ink)!important}
+.text-danger,.text-muted,.btn-outline-dark,.btn-outline-secondary {color:var(--ink)!important;border-color:var(--ink)!important}
+.border-warning {border-color:var(--ink)!important}
+.text-light,.navbar-dark .nav-link,.navbar-dark .navbar-brand,.bg-dark code {color:white!important}
+.form-control:focus,.form-select:focus,.accordion-button:focus,.btn:focus-visible {box-shadow:0 0 0 3px var(--line)!important}
+.modal-backdrop,.offcanvas-backdrop {background:var(--ink)}
+.accordion-button:after,.form-select,.btn-close {--bs-accordion-btn-icon:none;--bs-accordion-btn-active-icon:none}
+.accordion-button:after {content:'+';font-size:1.2rem;text-align:center;line-height:1}
+.accordion-button:not(.collapsed):after {content:'−'}
+.btn-close {background:none;opacity:1;color:var(--ink)}
+.btn-close:before {content:'×';font-size:22px;line-height:16px}
+.form-select {appearance:auto;background-image:none}
+@media(max-width:900px) {
+  #chapters {width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .mast-inner {padding:12px 16px}
+  nav.lesson-nav {flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important}
+  nav.lesson-nav a {white-space:nowrap;flex-shrink:0}
+}
+@media(max-width:720px) {
+  .chapter {grid-template-columns:minmax(0,1fr);gap:20px}
+  .chapter h3 a {gap:10px}
+}
+#chapters[hidden] {display:none}
+.copy-code-btn {border:1px solid white}
+.copy-code-btn:hover,.dark-roast .btn-coffee {color:var(--ink);background:white}
+.js-card.dark-roast h3 {color:white}
+.quest {border-color:var(--line)}
+.mast a:focus-visible,.guide-feature a:focus-visible {outline:2px solid white;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference) {
+  .chapter, .jumps a, #chapters a {transition:color .16s,background-color .16s,border-color .16s}
+}
+:is(.html-guide,body) .mast a:focus-visible,.html-intro .lesson-button:focus-visible {outline:2px solid white;outline-offset:2px}
+nav.lesson-nav a[aria-current="location"] {background:var(--ink)!important;color:white!important}
+nav.lesson-nav a.btn:hover {background:var(--ink)!important;color:white!important}
+
+/* Reading text on white surfaces */
+.hero-bio, .hero-role, #demo-guide > p, .chapter:not(.guide-feature) p,
+#challenges > p, .quest-body p, .a-card p, .lab > p:not(.kicker),
+#contactForm, .box-controls, .card-body .card-text.text-muted,
+#calculator .card-body, .js-card:not(.dark-roast) p,
+.html-guide tbody td {color:black!important}
+.chapter:not(.guide-feature) {background:white;color:var(--ink)}
+
+/* Condensed topic headings */
+.mast a, .mast button, main h1,
+main h2:not(.accordion-header, .h5, .offcanvas-title),
+.chapter h3 a,
+#comparison-heading {
+  font-family: "DIN Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.chapter h3 span {font-family: "Segoe UI", Arial, sans-serif}

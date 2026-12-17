@@ -5,27 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSS Demo</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
 </head>
 <body>
 
-  <header>
-    <h1>CSS Demo</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="fullstack.html">Full Stack</a></li>
-        <li><a href="html-demo.html">HTML</a></li>
-        <li><a href="css-demo.html">CSS</a></li>
-        <li><a href="js-demo.html">JavaScript</a></li>
-        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
-      </ul>
-    </nav>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="signature" href="index.html">Shreejal Gautam</a>
+      <button type="button" aria-expanded="false" aria-controls="chapters" hidden>Topics ☰</button>
+      <nav id="chapters" aria-label="Portfolio">
+        <a href="index.html">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html-demo.html">HTML</a>
+        <a href="css-demo.html" aria-current="page">CSS</a>
+        <a href="bootstrap-demo.html">Bootstrap</a>
+        <a href="js-demo.html">JavaScript</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <div class="crumb"><a href="index.html#demo-guide">Explore My Work</a> / CSS</div>
 
     <section>
-      <h2>Introduction</h2>
+      <h1>CSS for the café menu</h1>
       <p>
         In the <a href="html-demo.html#menu">HTML demo</a>, I used a table to connect
         drinks with prices. Here I use <code>style.css</code> to arrange the café menu
@@ -213,11 +218,11 @@
           </div>
           <pre><code>:root {
   --coffee-dark:   #3e2723;
-  --coffee-medium: #6d4c41;
-  --cream:         #f5f0e8;
-  --accent:        #c8a165;
-  --text:          #2b2b2b;
-  --border:        #d8cfc0;
+  --coffee-medium: #3e2723;
+  --paper:         #ffffff;
+  --accent:        #3e2723;
+  --text:          #3e2723;
+  --border:        #3e272336;
 }
 
 .box-model-demo {
@@ -226,7 +231,7 @@
   padding: <span data-box-value="padding">16px</span>;
   border: <span data-box-value="borderWidth">2px</span> solid var(--coffee-medium);
   margin: <span data-box-value="margin">8px</span>;
-  background: var(--accent);
+  background: white;
 }</code></pre>
         </div>
 
@@ -253,7 +258,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 16px rgba(62, 39, 35, 0.15);
 }</code></pre>
         </div>
 
@@ -301,7 +306,7 @@
       </p>
     </section>
     <div class="lesson-end">
-      <a href="index.html#demo-guide">← Back to my work</a>
+      <a href="html-demo.html">← Previous: HTML</a>
       <a href="bootstrap-demo.html">Next up: Bootstrap →</a>
     </div>
 

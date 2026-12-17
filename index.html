@@ -6,22 +6,25 @@
   <title>Shreejal Gautam | Full Stack ePortfolio</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="navigation.js"></script>
 </head>
 <body>
 
-  <header>
-    <a class="brand-title" href="#hero">Shreejal Gautam</a>
-    <nav>
-      <ul>
-        <li><a href="#hero">Home</a></li>
-        <li><a href="fullstack.html">Full Stack</a></li>
-        <li><a href="html-demo.html">HTML</a></li>
-        <li><a href="css-demo.html">CSS</a></li>
-        <li><a href="js-demo.html">JavaScript</a></li>
-        <li><a href="bootstrap-demo.html">Bootstrap</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="signature" href="index.html">Shreejal Gautam</a>
+      <button type="button" aria-expanded="false" aria-controls="chapters" hidden>Topics ☰</button>
+      <nav id="chapters" aria-label="Portfolio">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="fullstack.html">Full Stack</a>
+        <a href="html-demo.html">HTML</a>
+        <a href="css-demo.html">CSS</a>
+        <a href="bootstrap-demo.html">Bootstrap</a>
+        <a href="js-demo.html">JavaScript</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -50,7 +53,7 @@
 
           <div class="hero-actions">
             <a href="#demo-guide" class="btn-hero-solid">
-              Explore the Stack &rarr;
+              Explore My Work &rarr;
             </a>
             <a href="#contact" class="btn-hero-outline">
               Contact Me
@@ -60,35 +63,18 @@
       </div>
     </section>
 
-    <nav class="lesson-nav" aria-label="Homepage sections">
-      <a href="#demo-guide">Explore my work</a>
-      <a href="#challenges">Try the five demos</a>
-      <a href="#comparison">Compare technology</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
     <section id="demo-guide" aria-labelledby="guide-title">
       <h2 id="guide-title">Explore My Work</h2>
-      <p>
-        What happens when you order two espressos and refresh the page? In my coffee shop demo,
-        the total jumps to £5.00, but the order disappears when you refresh. I built these demos
-        to explore what a browser can do on its own and how a server and database could save an order.
-      </p>
-      <p>
-        Start with <strong>Run request</strong> to see how the browser fetches a menu, then open
-        <strong>Full Stack</strong> to follow an order through the same layers. Explore all four
-        cards to see how I used HTML to check email addresses, CSS to fit the menu on smaller
-        screens, JavaScript to calculate totals and Bootstrap to display opening hours in a pop-up.
-      </p>
-      <div class="guide-grid">
-        <article class="guide-feature" aria-labelledby="stack-heading">
-          <div class="stack-copy">
-            <h3 id="stack-heading"><a href="fullstack.html">Full Stack</a></h3>
-            <a class="stack-open" href="fullstack.html">Explore the overview &nbsp; ↗</a>
-          </div>
-          <div class="trace" data-step="0">
+      <p>Choose a topic to read the guide, or jump straight into a demo. Each one explores a different part of the same coffee shop.</p>
+      <article class="chapter guide-feature">
+        <div>
+          <h3><a href="fullstack.html"><span>01</span>Full Stack ↗</a></h3>
+          <p>Follow a coffee order from the browser to the database. Step through the menu request here or try submitting an order in the simulator.</p>
+          <div class="jumps"><a href="fullstack.html#layers">Layers</a><a href="fullstack.html#request-cycle">Request cycle</a><a href="fullstack.html#order-api">Place an order</a></div>
+        </div>
+        <div class="trace" data-step="0">
             <svg viewBox="0 0 300 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M64 38H236" stroke="#c69a77" stroke-dasharray="3 6"/>
+              <path d="M64 38H236" stroke="#3e2723" stroke-dasharray="3 6"/>
               <g class="node browser">
                 <rect x="5" y="9" width="58" height="58" rx="15"/>
                 <path d="M17 24H51V51H17ZM17 31H51M22 27.5h1m4 0h1M30 37l-5 4 5 4m8-8 5 4-5 4"/>
@@ -107,7 +93,7 @@
               <g fill="currentColor" stroke="none" text-anchor="middle" font-size="13">
                 <text x="34" y="90">Browser</text><text x="150" y="90">Server</text><text x="266" y="90">Database</text>
               </g>
-              <circle class="packet" cx="63" cy="38" r="5" fill="#ffda91" stroke="#472b23"/>
+              <circle class="packet" cx="63" cy="38" r="5" fill="#ffffff" stroke="#3e2723"/>
             </svg>
             <p aria-live="polite">Follow a menu request from your browser to the database and back.</p>
             <div class="trace-controls" hidden>
@@ -115,30 +101,39 @@
               <button type="button" class="trace-next" aria-label="Next step" title="Next step">→</button>
             </div>
           </div>
-        </article>
-        <div class="guide-links">
-          <a href="html-demo.html">
-            <span class="guide-icon icon-html" aria-hidden="true">&lt;/&gt;</span>
-            <span><strong>HTML</strong>Test the contact form</span>
-            <span class="guide-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="css-demo.html">
-            <span class="guide-icon icon-css" aria-hidden="true">#</span>
-            <span><strong>CSS</strong>Adjust the box model</span>
-            <span class="guide-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="js-demo.html">
-            <span class="guide-icon icon-js" aria-hidden="true">JS</span>
-            <span><strong>JavaScript</strong>Calculate an order total</span>
-            <span class="guide-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="bootstrap-demo.html">
-            <span class="guide-icon icon-bootstrap" aria-hidden="true">B</span>
-            <span><strong>Bootstrap</strong>Try the responsive menu</span>
-            <span class="guide-arrow" aria-hidden="true">→</span>
-          </a>
+      </article>
+      <article class="chapter">
+        <div>
+          <h3><a href="html-demo.html"><span>02</span>HTML ↗</a></h3>
+          <p>See how a drinks table connects each price with a product. Try a different tag, then check what happens when an email address is incomplete.</p>
+          <div class="jumps"><a href="html-demo.html#tag-lab">Try a tag</a><a href="html-demo.html#menu">Drinks table</a><a href="html-demo.html#contact">Contact form</a></div>
         </div>
-      </div>
+        <a class="snapshot" href="html-demo.html#menu"><img src="previews/html-demo.png" alt="Try the HTML demo" loading="lazy"></a>
+      </article>
+      <article class="chapter">
+        <div>
+          <h3><a href="css-demo.html"><span>03</span>CSS ↗</a></h3>
+          <p>Change the space around a 180px box and watch its measurements update. Resize the menu to see when the cards stack.</p>
+          <div class="jumps"><a href="css-demo.html#box-model">Box model</a><a href="css-demo.html#flexbox">Menu layout</a><a href="css-demo.html#responsive">Breakpoints</a></div>
+        </div>
+        <a class="snapshot" href="css-demo.html#box-model"><img src="previews/css-demo.png" alt="Try the CSS demo" loading="lazy"></a>
+      </article>
+      <article class="chapter">
+        <div>
+          <h3><a href="bootstrap-demo.html"><span>04</span>Bootstrap ↗</a></h3>
+          <p>Open the café menu on a narrow screen. Watch the cards stack, check opening hours and add a drink to the basket.</p>
+          <div class="jumps"><a href="bootstrap-demo.html#menu">Menu</a><a href="bootstrap-demo.html#hours">Opening hours</a><a href="bootstrap-demo.html#questions">FAQs</a></div>
+        </div>
+        <a class="snapshot" href="bootstrap-demo.html#menu"><img src="previews/bootstrap-demo.png" alt="Try the Bootstrap demo" loading="lazy"></a>
+      </article>
+      <article class="chapter">
+        <div>
+          <h3><a href="js-demo.html"><span>05</span>JavaScript ↗</a></h3>
+          <p>Add two espressos to your order. Try a fractional quantity and see how validation protects the running total.</p>
+          <div class="jumps"><a href="js-demo.html#calculator">Calculator</a><a href="js-demo.html#mini-demos">Mini demos</a><a href="js-demo.html#code-chunks">Code examples</a></div>
+        </div>
+        <a class="snapshot" href="js-demo.html#calculator"><img src="previews/js-demo.png" alt="Try the JavaScript demo" loading="lazy"></a>
+      </article>
     </section>
 
     <section id="challenges" aria-labelledby="challenge-title">
@@ -200,7 +195,7 @@
           <span class="quest-chevron" aria-hidden="true"></span>
         </summary>
         <div class="quest-body">
-          <p>Try the navigation toggle at 991px wide. Widen the window to 992px and watch the full menu appear. Open <strong>View Opening Hours</strong>, then press <kbd>Escape</kbd> to close it.</p>
+          <p>Compare the stacked cards at 767 px with the three-column menu at 768 px. Open <strong>View Opening Hours</strong>, then press <kbd>Escape</kbd> to close it.</p>
           <div class="quest-actions">
             <a href="bootstrap-demo.html" target="_blank" rel="noopener">Open Bootstrap demo ↗</a>
             <button type="button" aria-pressed="false" hidden>Mark done</button>
